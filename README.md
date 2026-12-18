@@ -17,37 +17,7 @@
 <!--                    BESPOKE ANIMATED GLASS CTA BAR                      -->
 <!-- ===================================================================== -->
 <p align="center">
-  <a href="https://shamsuddoha-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg">
-      <img alt="Explore Live 3D Portfolio" src="./assets/btn-portfolio-dark.svg" height="42">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/mdshamsuddoha902b8" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg">
-      <img alt="Connect on LinkedIn" src="./assets/btn-linkedin-dark.svg" height="42">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shamsuddoha9975@gmail.com" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg">
-      <img alt="Email Md. Shamsuddoha" src="./assets/btn-email-dark.svg" height="42">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://shamsuddoha-portfolio.vercel.app/Md_Shamsuddoha-CV.pdf" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg">
-      <img alt="View Resume PDF" src="./assets/btn-resume-dark.svg" height="42">
-    </picture>
-  </a>
+<a href="https://shamsuddoha-portfolio.vercel.app" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg"><img alt="Explore Live 3D Portfolio" src="./assets/btn-portfolio-dark.svg" height="42"></picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/mdshamsuddoha902b8" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg"><img alt="Connect on LinkedIn" src="./assets/btn-linkedin-dark.svg" height="42"></picture></a>&nbsp;&nbsp;<a href="https://mail.google.com/mail/?view=cm&fs=1&to=shamsuddoha9975@gmail.com" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg"><img alt="Email Md. Shamsuddoha" src="./assets/btn-email-dark.svg" height="42"></picture></a>&nbsp;&nbsp;<a href="https://shamsuddoha-portfolio.vercel.app/Md_Shamsuddoha-CV.pdf" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg"><img alt="View Resume PDF" src="./assets/btn-resume-dark.svg" height="42"></picture></a>
 </p>
 
 <p align="center">
