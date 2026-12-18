@@ -1,214 +1,216 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="294" viewBox="0 0 1200 294" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" fill="none">
   <defs>
-    <linearGradient id="telBg" x1="0" y1="0" x2="1200" y2="294" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f7f4ee"/>
-      <stop offset="100%" stop-color="#ffffff"/>
+    <linearGradient id="telBg" x1="0" y1="0" x2="1000" y2="324" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
     <linearGradient id="ekgGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d9480f" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#0f766e" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#d9480f" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#0d9488" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="barGlint" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <filter id="kSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15,23,42,0.10)"/>
+    </filter>
     <clipPath id="telClip">
-      <rect x="1" y="1" width="1198" height="292" rx="18"/>
+      <rect x="1" y="1" width="998" height="322" rx="18"/>
     </clipPath>
     <clipPath id="dnaBarClip">
-      <rect x="0" y="0" width="504" height="12" rx="6"/>
+      <rect x="0" y="0" width="426" height="14" rx="7"/>
     </clipPath>
   </defs>
 
   <style>
-    .ekg-line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ekgDraw 3.2s linear infinite; }
+    .ekg-line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ekgDraw 3.0s linear infinite; }
     @keyframes ekgDraw {
-      0% { stroke-dashoffset: 280; opacity: 0.2; }
+      0% { stroke-dashoffset: 280; opacity: 0.3; }
       18% { opacity: 1; }
       85% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: -60; opacity: 0.2; }
+      100% { stroke-dashoffset: -60; opacity: 0.3; }
     }
-    .live-dot { animation: lPulse 1.5s ease-in-out infinite; }
+    .live-dot { animation: lPulse 1.4s ease-in-out infinite; }
     @keyframes lPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
   </style>
 
   <g clip-path="url(#telClip)">
-    <rect width="1200" height="294" fill="url(#telBg)"/>
+    <rect width="1000" height="324" fill="url(#telBg)"/>
 
-    <!-- Header -->
-    <circle class="live-dot" cx="34" cy="32" r="4.5" fill="#22c55e"/>
-    <text x="48" y="36.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.7" fill="#3d4049">GITHUB TELEMETRY &amp; CODE DNA  //  LIVE ENGINE</text>
-    <text x="1166" y="36.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#d9480f">LIVE · SYNCED</text>
-    <line x1="28" y1="52" x2="1172" y2="52" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
+    <circle class="live-dot" cx="30" cy="34" r="5" fill="#16a34a"/>
+    <text x="45" y="39" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800" letter-spacing="1.4" fill="#090d16">GITHUB TELEMETRY &amp; CODE DNA // LIVE ENGINE</text>
+    <text x="974" y="39" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#ea580c">LIVE · SYNCED</text>
+    <line x1="24" y1="54" x2="976" y2="54" stroke="#cbd5e1" stroke-width="1.2"/>
 
-    <!-- LEFT PANEL: 6 KPI Cards -->
-    <g transform="translate(28, 70)">
+    <!-- LEFT: 6 Large KPI Cards -->
+    <g transform="translate(24, 72)">
       
-      <g transform="translate(0, 0)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#d9480f">
-          <animate attributeName="opacity" values="1;0.35;1" dur="2.60s" repeatCount="indefinite"/>
+      <g transform="translate(0, 0)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#ea580c">
+          <animate attributeName="opacity" values="1;0.35;1" dur="2.40s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">PUBLIC REPOS</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">52</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#d9480f">51 original</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">PUBLIC REPOS</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">52</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#ea580c">51 original</text>
       </g>
-      <g transform="translate(194, 0)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#0f766e">
-          <animate attributeName="opacity" values="1;0.35;1" dur="2.95s" repeatCount="indefinite"/>
+      <g transform="translate(164, 0)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#0d9488">
+          <animate attributeName="opacity" values="1;0.35;1" dur="2.75s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">ENGINEERING STACK</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">15+</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#0f766e">core technologies</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">TECH STACK</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">15+</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#0d9488">core tools</text>
       </g>
-      <g transform="translate(388, 0)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#b45309">
-          <animate attributeName="opacity" values="1;0.35;1" dur="3.30s" repeatCount="indefinite"/>
+      <g transform="translate(328, 0)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#d97706">
+          <animate attributeName="opacity" values="1;0.35;1" dur="3.10s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">COMPETITIONS</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">6</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#b45309">national &amp; int&apos;l</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">AWARDS WON</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">6</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#d97706">nat&apos;l &amp; int&apos;l</text>
       </g>
-      <g transform="translate(0, 102)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#ea580c">
-          <animate attributeName="opacity" values="1;0.35;1" dur="3.65s" repeatCount="indefinite"/>
+      <g transform="translate(0, 114)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#c2410c">
+          <animate attributeName="opacity" values="1;0.35;1" dur="3.45s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">SHIPPED APPS</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">9+</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#ea580c">mobile · web · AI</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">SHIPPED APPS</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">9+</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#c2410c">mobile · web</text>
       </g>
-      <g transform="translate(194, 102)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#38bdf8">
-          <animate attributeName="opacity" values="1;0.35;1" dur="4.00s" repeatCount="indefinite"/>
+      <g transform="translate(164, 114)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#0284c7">
+          <animate attributeName="opacity" values="1;0.35;1" dur="3.80s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">COMMUNITY</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">8</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#38bdf8">followers · 2 forks</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">COMMUNITY</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">8</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#0284c7">2 forks</text>
       </g>
-      <g transform="translate(388, 102)">
-        <rect width="180" height="88" rx="14" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="#a855f7">
-          <animate attributeName="opacity" values="1;0.35;1" dur="4.35s" repeatCount="indefinite"/>
+      <g transform="translate(328, 114)" filter="url(#kSh)">
+        <rect width="152" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="#7c3aed">
+          <animate attributeName="opacity" values="1;0.35;1" dur="4.15s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">ACTIVE SINCE</text>
-        <text x="16" y="57" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" fill="#121316">2023</text>
-        <text x="16" y="75" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#a855f7">shipping weekly</text>
+        <text x="16" y="28" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="0.5" fill="#334155">ACTIVE SINCE</text>
+        <text x="16" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16">2023</text>
+        <text x="16" y="86" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#7c3aed">shipping</text>
       </g>
     </g>
 
     <!-- Vertical Divider -->
-    <line x1="628" y1="68" x2="628" y2="266" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
+    <line x1="524" y1="72" x2="524" y2="294" stroke="#94a3b8" stroke-width="1.2"/>
 
-    <!-- RIGHT PANEL: Code DNA Spectrum -->
-    <g transform="translate(658, 70)">
-      <text x="0" y="16" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#3d4049">ACTIVE CODEBASE DISTRIBUTION</text>
-      <text x="504" y="16" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6b6e78">TOP REPOSITORIES</text>
+    <!-- RIGHT: Code DNA Spectrum -->
+    <g transform="translate(548, 72)">
+      <text x="0" y="16" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" letter-spacing="0.9" fill="#090d16">ACTIVE CODEBASE DISTRIBUTION</text>
+      <text x="426" y="16" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#334155">TOP REPOS</text>
 
-      <!-- Composite Stacked Bar with Glint -->
+      <!-- Composite Bar -->
       <g transform="translate(0, 28)" clip-path="url(#dnaBarClip)">
-        <rect width="504" height="12" fill="#e6dfd2"/>
-        <rect x="0" y="0" width="166" height="12" fill="#0EA5E9"/><rect x="166" y="0" width="105" height="12" fill="#f97316"/><rect x="271" y="0" width="104" height="12" fill="#14b8a6"/><rect x="375" y="0" width="74" height="12" fill="#eab308"/><rect x="449" y="0" width="55" height="12" fill="#8b5cf6"/>
-        <rect x="-120" y="0" width="120" height="12" fill="url(#barGlint)">
-          <animate attributeName="x" values="-120;624" dur="3.0s" repeatCount="indefinite"/>
+        <rect width="426" height="14" fill="#cbd5e1"/>
+        <rect x="0" y="0" width="141" height="14" fill="#0284C7"/><rect x="141" y="0" width="89" height="14" fill="#EA580C"/><rect x="230" y="0" width="88" height="14" fill="#0D9488"/><rect x="318" y="0" width="62" height="14" fill="#D97706"/><rect x="380" y="0" width="46" height="14" fill="#7C3AED"/>
+        <rect x="-120" y="0" width="110" height="14" fill="url(#barGlint)">
+          <animate attributeName="x" values="-120;546" dur="2.8s" repeatCount="indefinite"/>
         </rect>
       </g>
 
-      <!-- Individual Language Bars with Traveling Shimmer -->
-      <g transform="translate(0, 58)">
+      <!-- 5 Large Language Rows -->
+      <g transform="translate(0, 62)">
         
         <g transform="translate(0, 0)">
-          <circle cx="6" cy="7" r="4.5" fill="#0EA5E9">
-            <animate attributeName="opacity" values="1;0.4;1" dur="2.00s" repeatCount="indefinite"/>
+          <circle cx="6" cy="8" r="5" fill="#0284C7">
+            <animate attributeName="opacity" values="1;0.35;1" dur="1.80s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#121316">Dart / Flutter</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="#e6dfd2"/>
-          <clipPath id="lClip0"><rect x="184" y="3" width="232" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#090d16">Dart / Flutter</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="#cbd5e1"/>
+          <clipPath id="lClip0"><rect x="176" y="3" width="177" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip0)">
-            <rect x="184" y="3" width="232" height="8" rx="4" fill="#0EA5E9"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="2.60s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="177" height="10" rx="5" fill="#0284C7"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="2.30s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="504" y="11" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3d4049">33.0%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#1e293b">33.0%</text>
         </g>
-        <g transform="translate(0, 26)">
-          <circle cx="6" cy="7" r="4.5" fill="#f97316">
-            <animate attributeName="opacity" values="1;0.4;1" dur="2.35s" repeatCount="indefinite"/>
+        <g transform="translate(0, 30)">
+          <circle cx="6" cy="8" r="5" fill="#EA580C">
+            <animate attributeName="opacity" values="1;0.35;1" dur="2.10s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#121316">TypeScript / Web</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="#e6dfd2"/>
-          <clipPath id="lClip1"><rect x="184" y="3" width="146" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#090d16">TypeScript / Web</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="#cbd5e1"/>
+          <clipPath id="lClip1"><rect x="176" y="3" width="112" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip1)">
-            <rect x="184" y="3" width="146" height="8" rx="4" fill="#f97316"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="2.90s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="112" height="10" rx="5" fill="#EA580C"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="2.58s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="504" y="11" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3d4049">20.8%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#1e293b">20.8%</text>
         </g>
-        <g transform="translate(0, 52)">
-          <circle cx="6" cy="7" r="4.5" fill="#14b8a6">
-            <animate attributeName="opacity" values="1;0.4;1" dur="2.70s" repeatCount="indefinite"/>
+        <g transform="translate(0, 60)">
+          <circle cx="6" cy="8" r="5" fill="#0D9488">
+            <animate attributeName="opacity" values="1;0.35;1" dur="2.40s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#121316">Python &amp; ML</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="#e6dfd2"/>
-          <clipPath id="lClip2"><rect x="184" y="3" width="145" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#090d16">Python &amp; ML</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="#cbd5e1"/>
+          <clipPath id="lClip2"><rect x="176" y="3" width="111" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip2)">
-            <rect x="184" y="3" width="145" height="8" rx="4" fill="#14b8a6"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="3.20s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="111" height="10" rx="5" fill="#0D9488"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="2.86s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="504" y="11" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3d4049">20.6%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#1e293b">20.6%</text>
         </g>
-        <g transform="translate(0, 78)">
-          <circle cx="6" cy="7" r="4.5" fill="#eab308">
-            <animate attributeName="opacity" values="1;0.4;1" dur="3.05s" repeatCount="indefinite"/>
+        <g transform="translate(0, 90)">
+          <circle cx="6" cy="8" r="5" fill="#D97706">
+            <animate attributeName="opacity" values="1;0.35;1" dur="2.70s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#121316">C / C++ Systems</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="#e6dfd2"/>
-          <clipPath id="lClip3"><rect x="184" y="3" width="103" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#090d16">C / C++ Systems</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="#cbd5e1"/>
+          <clipPath id="lClip3"><rect x="176" y="3" width="78" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip3)">
-            <rect x="184" y="3" width="103" height="8" rx="4" fill="#eab308"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="3.50s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="78" height="10" rx="5" fill="#D97706"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="3.14s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="504" y="11" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3d4049">14.6%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#1e293b">14.6%</text>
         </g>
-        <g transform="translate(0, 104)">
-          <circle cx="6" cy="7" r="4.5" fill="#8b5cf6">
-            <animate attributeName="opacity" values="1;0.4;1" dur="3.40s" repeatCount="indefinite"/>
+        <g transform="translate(0, 120)">
+          <circle cx="6" cy="8" r="5" fill="#7C3AED">
+            <animate attributeName="opacity" values="1;0.35;1" dur="3.00s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#121316">Java / SQL / PHP</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="#e6dfd2"/>
-          <clipPath id="lClip4"><rect x="184" y="3" width="77" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#090d16">Java / SQL / PHP</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="#cbd5e1"/>
+          <clipPath id="lClip4"><rect x="176" y="3" width="59" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip4)">
-            <rect x="184" y="3" width="77" height="8" rx="4" fill="#8b5cf6"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="3.80s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="59" height="10" rx="5" fill="#7C3AED"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="3.42s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="504" y="11" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#3d4049">11.0%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#1e293b">11.0%</text>
         </g>
       </g>
 
-      <!-- Live EKG Heartbeat with Racing Glowing Pulse Dot -->
-      <g transform="translate(0, 192)">
-        <text x="0" y="8" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#6b6e78">ACTIVITY PULSE</text>
-        <path d="M 110 5 L 220 5 L 232 -6 L 244 12 L 256 -11 L 268 10 L 278 5 L 368 5 L 378 -4 L 388 10 L 398 5 L 504 5" stroke="rgba(18,19,22,0.12)" stroke-width="1.4" fill="none"/>
-        <path class="ekg-line" d="M 110 5 L 220 5 L 232 -6 L 244 12 L 256 -11 L 268 10 L 278 5 L 368 5 L 378 -4 L 388 10 L 398 5 L 504 5" stroke="url(#ekgGrad)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        <circle r="3.4" fill="#14b8a6">
-          <animateMotion dur="3.2s" repeatCount="indefinite" path="M 110 5 L 220 5 L 232 -6 L 244 12 L 256 -11 L 268 10 L 278 5 L 368 5 L 378 -4 L 388 10 L 398 5 L 504 5"/>
+      <!-- Live EKG Heartbeat -->
+      <g transform="translate(0, 214)">
+        <text x="0" y="9" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#334155">ACTIVITY PULSE</text>
+        <path d="M 122 5 L 195 5 L 207 -8 L 219 14 L 231 -13 L 243 12 L 253 5 L 320 5 L 330 -5 L 340 11 L 350 5 L 426 5" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+        <path class="ekg-line" d="M 122 5 L 195 5 L 207 -8 L 219 14 L 231 -13 L 243 12 L 253 5 L 320 5 L 330 -5 L 340 11 L 350 5 L 426 5" stroke="url(#ekgGrad)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5">
+          <animateMotion dur="3.0s" repeatCount="indefinite" path="M 122 5 L 195 5 L 207 -8 L 219 14 L 231 -13 L 243 12 L 253 5 L 320 5 L 330 -5 L 340 11 L 350 5 L 426 5"/>
         </circle>
       </g>
     </g>
   </g>
-  <rect x="1" y="1" width="1198" height="292" rx="18" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="322" rx="18" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
 </svg>

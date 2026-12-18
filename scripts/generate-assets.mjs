@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Md. Shamsuddoha — Bespoke Dual-Theme Kinetic SVG Engine
- * Zero dependencies. Runs locally or inside GitHub Actions every 12h
- * to keep GitHub telemetry & language DNA live and 100% self-hosted.
+ * Md. Shamsuddoha — Bespoke Dual-Theme Kinetic SVG Engine (v4)
+ * - Engineered on a 1000px viewport so text renders razor-sharp and large on GitHub (~896px)
+ * - Dedicated separate Light Theme art direction: crisp high-contrast ink, elevated drop-shadow
+ *   white cards on cool slate-alabaster canvas, and vivid colored/holographic animation beams
+ *   (never invisible white-on-white!).
+ * - Zero dependencies; auto-syncs live GitHub metrics via GitHub Actions every 12h.
  */
 
 import fs from "node:fs";
@@ -17,73 +20,104 @@ fs.mkdirSync(ASSETS_DIR, { recursive: true });
 const USERNAME = process.env.GITHUB_USERNAME || "shamsuddoha123";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-// Signature dual-theme palette (Carbon Obsidian Dark / Warm Alabaster Light)
 const THEMES = {
   dark: {
     mode: "dark",
     bg0: "#09090b",
-    bg1: "#111117",
-    bgCard: "#14141c",
-    bgPill: "#1a1a24",
-    fg: "#f6f3ec",
-    fgSoft: "#c4bfb4",
-    muted: "#847f76",
-    border: "rgba(246,243,236,0.12)",
-    borderStrong: "rgba(246,243,236,0.22)",
-    grid: "rgba(246,243,236,0.045)",
+    bg1: "#111118",
+    bgCard: "#15151f",
+    bgPill: "#1e1e2b",
+    fg: "#f8f5ef",
+    fgSoft: "#d4cfc4",
+    muted: "#9a958b",
+    border: "rgba(248,245,239,0.14)",
+    borderStrong: "rgba(248,245,239,0.24)",
+    grid: "rgba(248,245,239,0.05)",
     accent: "#f97316",
     accentSoft: "#fb923c",
     accent2: "#14b8a6",
     accent2Soft: "#2dd4bf",
-    accent3: "#eab308",
+    accent3: "#facc15",
     silver: "#cbd5e1",
     bronze: "#f59e0b",
     glow1: "#f97316",
     glow2: "#14b8a6",
-    termBg: "#0d0d13",
-    termBar: "#171721",
-    barTrack: "#22222e",
-    scanHighlight: "rgba(249,115,22,0.09)",
-    snakeCell0: "#161620",
-    snakeCell1: "#2a201b",
-    snakeCell2: "#7c3413",
-    snakeCell3: "#c2410c",
-    snakeCell4: "#f97316",
-    snakeHead: "#2dd4bf",
-    snakeBody: "#14b8a6",
+    auroraOp1: "0.32",
+    auroraOp2: "0.30",
+    scanBeamColor: "#2dd4bf",
+    scanBeamOp: "0.22",
+    cardGlintColor: "#ffffff",
+    cardGlintOp: "0.14",
+    barGlintColor: "#ffffff",
+    barGlintOp: "0.48",
+    btnGlintColor: "#ffffff",
+    btnGlintOp: "0.22",
+    termBg: "#0d0d14",
+    termBar: "#171722",
+    barTrack: "#242433",
+    scanHighlight: "rgba(249,115,22,0.13)",
+    crtSweepColor: "#2dd4bf",
+    crtSweepOp: "0.11",
+    cardShadow: "rgba(0,0,0,0.45)",
+    radarStrokeW: "1.4",
+    radarOp: "0.75",
+    sparkOp: "0.9",
+    nameStops: ["#f8f5ef", "#f97316", "#2dd4bf", "#f8f5ef", "#facc15", "#f97316"],
+    wave1Op: "0.40",
+    wave2Op: "0.30",
+    wave3Op: "0.22",
+    footerPillBg: "rgba(9,9,11,0.58)",
+    footerPillText: "#f8f5ef",
   },
+  // Dedicated high-contrast, ultra-clear Light Mode art direction
   light: {
     mode: "light",
-    bg0: "#f7f4ee",
-    bg1: "#ffffff",
-    bgCard: "#fffdf9",
-    bgPill: "#efe9de",
-    fg: "#121316",
-    fgSoft: "#3d4049",
-    muted: "#6b6e78",
-    border: "rgba(18,19,22,0.12)",
-    borderStrong: "rgba(18,19,22,0.22)",
-    grid: "rgba(18,19,22,0.055)",
-    accent: "#d9480f",
-    accentSoft: "#ea580c",
-    accent2: "#0f766e",
-    accent2Soft: "#14b8a6",
-    accent3: "#b45309",
-    silver: "#64748b",
-    bronze: "#c2410c",
-    glow1: "#ea580c",
-    glow2: "#0f766e",
-    termBg: "#fbf9f4",
-    termBar: "#efe9de",
-    barTrack: "#e6dfd2",
-    scanHighlight: "rgba(217,72,15,0.08)",
-    snakeCell0: "#ebe5d8",
-    snakeCell1: "#f6d5c1",
-    snakeCell2: "#f3a273",
-    snakeCell3: "#ea580c",
-    snakeCell4: "#c2410c",
-    snakeHead: "#0f766e",
-    snakeBody: "#14b8a6",
+    bg0: "#eef2f6",
+    bg1: "#f8fafc",
+    bgCard: "#ffffff",
+    bgPill: "#e2e8f0",
+    fg: "#090d16",
+    fgSoft: "#1e293b",
+    muted: "#334155",
+    border: "#cbd5e1",
+    borderStrong: "#94a3b8",
+    grid: "rgba(15,23,42,0.065)",
+    accent: "#ea580c",
+    accentSoft: "#c2410c",
+    accent2: "#0d9488",
+    accent2Soft: "#0f766e",
+    accent3: "#d97706",
+    silver: "#475569",
+    bronze: "#b45309",
+    glow1: "#f97316",
+    glow2: "#0d9488",
+    auroraOp1: "0.26",
+    auroraOp2: "0.24",
+    // Vibrant colored animated sweeps so motion is crystal clear on light surfaces!
+    scanBeamColor: "#0d9488",
+    scanBeamOp: "0.20",
+    cardGlintColor: "#ea580c",
+    cardGlintOp: "0.18",
+    barGlintColor: "#ffffff",
+    barGlintOp: "0.75",
+    btnGlintColor: "#ea580c",
+    btnGlintOp: "0.24",
+    termBg: "#ffffff",
+    termBar: "#e2e8f0",
+    barTrack: "#cbd5e1",
+    scanHighlight: "rgba(234,88,12,0.14)",
+    crtSweepColor: "#0d9488",
+    crtSweepOp: "0.16",
+    cardShadow: "rgba(15,23,42,0.10)",
+    radarStrokeW: "2.2",
+    radarOp: "0.95",
+    sparkOp: "1",
+    nameStops: ["#090d16", "#c2410c", "#0f766e", "#090d16", "#b45309", "#ea580c"],
+    wave1Op: "0.55",
+    wave2Op: "0.42",
+    wave3Op: "0.30",
+    footerPillBg: "rgba(255,255,255,0.92)",
+    footerPillText: "#090d16",
   },
 };
 
@@ -99,7 +133,6 @@ function esc(str) {
     .replace(/'/g, "&apos;");
 }
 
-// Verified live GitHub metrics (synced from shamsuddoha123, auto-updated by GH Actions every 12h)
 const FALLBACK_METRICS = {
   publicRepos: 52,
   originalRepos: 51,
@@ -108,11 +141,11 @@ const FALLBACK_METRICS = {
   totalForks: 2,
   updatedLabel: "LIVE · SYNCED",
   languages: [
-    { name: "Dart / Flutter", pct: 33.0, color: "#0EA5E9" },
-    { name: "TypeScript / Web", pct: 20.8, color: "#f97316" },
-    { name: "Python & ML", pct: 20.6, color: "#14b8a6" },
-    { name: "C / C++ Systems", pct: 14.6, color: "#eab308" },
-    { name: "Java / SQL / PHP", pct: 11.0, color: "#8b5cf6" },
+    { name: "Dart / Flutter", pct: 33.0, color: "#0284C7" },
+    { name: "TypeScript / Web", pct: 20.8, color: "#EA580C" },
+    { name: "Python & ML", pct: 20.6, color: "#0D9488" },
+    { name: "C / C++ Systems", pct: 14.6, color: "#D97706" },
+    { name: "Java / SQL / PHP", pct: 11.0, color: "#7C3AED" },
   ],
 };
 
@@ -170,11 +203,11 @@ async function fetchLiveMetrics() {
     };
 
     const palette = {
-      "Dart / Flutter": "#0EA5E9",
-      "Python & ML": "#14b8a6",
-      "TypeScript / Web": "#f97316",
-      "C / C++ Systems": "#eab308",
-      "Java / SQL / PHP": "#8b5cf6",
+      "Dart / Flutter": "#0284C7",
+      "Python & ML": "#0D9488",
+      "TypeScript / Web": "#EA580C",
+      "C / C++ Systems": "#D97706",
+      "Java / SQL / PHP": "#7C3AED",
     };
 
     const totalBytes = Object.values(buckets).reduce((a, b) => a + b, 0);
@@ -224,143 +257,144 @@ async function fetchLiveMetrics() {
 }
 
 /* ============================================================================
-   1. KINETIC HERO BANNER — HYPER-ANIMATED MISSION CONTROL & 3D ORBITAL CORE
+   1. HERO BANNER (1000 x 404) — CRISP LARGE TYPOGRAPHY + HIGH-CONTRAST MOTION
    ============================================================================ */
 function buildHeroSvg(t, metrics) {
-  const isDark = t.mode === "dark";
+  const isLight = t.mode === "light";
   const roles = [
-    "Full Stack Developer  ·  Next.js · NestJS · TypeScript",
-    "Flutter Mobile Architect  ·  Cross-Platform & Firebase",
+    "Full Stack Developer · Next.js · NestJS · TS",
+    "Flutter Mobile Architect · Cross-Platform",
     "Applied AI / ML & Computer Vision Builder",
-    "National Robotics Champion  ·  ARC 2.0 & ISIF Medalist",
+    "National Robotics Champion · ARC 2.0 & ISIF",
   ];
 
   const statsPills = [
     { val: `${metrics.publicRepos}+`, lbl: "PUBLIC REPOS", col: t.accent },
     { val: "9+", lbl: "SHIPPED APPS", col: t.accent2 },
     { val: "6", lbl: "AWARDS WON", col: t.accent3 },
-    { val: "15+", lbl: "CORE TECH", col: t.accentSoft },
+    { val: "15+", lbl: "CORE TECH", col: isLight ? "#7C3AED" : t.accentSoft },
   ];
 
-  // Rich animated twinkling & rising micro-particles
   const stars = [
-    [92, 92, 1.8, 0.7, 2.4],
-    [260, 66, 1.6, 0.6, 3.1],
-    [455, 76, 2.1, 0.65, 2.2],
-    [650, 68, 1.5, 0.5, 2.9],
-    [790, 92, 2.0, 0.65, 2.6],
-    [1092, 86, 2.2, 0.75, 2.1],
-    [1146, 200, 1.7, 0.55, 3.0],
-    [1125, 315, 2.0, 0.65, 2.5],
-    [820, 354, 1.9, 0.6, 2.8],
-    [590, 360, 1.6, 0.55, 3.2],
-    [195, 368, 1.8, 0.6, 2.7],
-    [740, 230, 1.5, 0.5, 3.4],
+    [82, 82, 2.2, 2.3],
+    [230, 62, 1.9, 3.0],
+    [420, 72, 2.4, 2.1],
+    [615, 66, 2.0, 2.7],
+    [930, 82, 2.5, 2.2],
+    [960, 200, 2.1, 2.9],
+    [940, 315, 2.3, 2.4],
+    [660, 355, 2.2, 2.6],
+    [160, 366, 2.1, 2.8],
   ];
 
   const risingSparks = [
-    [140, 390, 2.0, 5.2, 0, t.accent],
-    [380, 395, 1.7, 6.1, 1.4, t.accent2],
-    [670, 392, 2.1, 5.5, 2.8, t.accent3],
-    [870, 396, 1.8, 4.9, 0.7, t.accent2Soft],
-    [1060, 390, 2.2, 5.8, 2.1, t.accentSoft],
+    [120, 386, 2.6, 4.6, 0, t.accent],
+    [340, 390, 2.3, 5.2, 1.2, t.accent2],
+    [570, 388, 2.6, 4.9, 2.3, t.accent3],
+    [720, 392, 2.4, 4.4, 0.7, t.accent2],
+    [905, 386, 2.7, 5.0, 1.8, t.accent],
   ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="404" viewBox="0 0 1000 404" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="414" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1000" y2="404" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
-      <stop offset="52%" stop-color="${t.bg1}"/>
+      <stop offset="50%" stop-color="${t.bg1}"/>
       <stop offset="100%" stop-color="${t.bg0}"/>
     </linearGradient>
 
     <radialGradient id="aurora1" cx="20%" cy="20%" r="54%">
-      <stop offset="0%" stop-color="${t.glow1}" stop-opacity="${isDark ? "0.32" : "0.20"}"/>
-      <stop offset="55%" stop-color="${t.glow1}" stop-opacity="${isDark ? "0.08" : "0.05"}"/>
+      <stop offset="0%" stop-color="${t.glow1}" stop-opacity="${t.auroraOp1}"/>
+      <stop offset="55%" stop-color="${t.glow1}" stop-opacity="${isLight ? "0.08" : "0.08"}"/>
       <stop offset="100%" stop-color="${t.glow1}" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="aurora2" cx="82%" cy="74%" r="52%">
-      <stop offset="0%" stop-color="${t.glow2}" stop-opacity="${isDark ? "0.30" : "0.18"}"/>
-      <stop offset="55%" stop-color="${t.glow2}" stop-opacity="${isDark ? "0.07" : "0.04"}"/>
+    <radialGradient id="aurora2" cx="82%" cy="74%" r="54%">
+      <stop offset="0%" stop-color="${t.glow2}" stop-opacity="${t.auroraOp2}"/>
+      <stop offset="55%" stop-color="${t.glow2}" stop-opacity="${isLight ? "0.08" : "0.07"}"/>
       <stop offset="100%" stop-color="${t.glow2}" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="200%" y2="0%">
-      <stop offset="0%" stop-color="${t.fg}"/>
-      <stop offset="28%" stop-color="${t.accent}"/>
-      <stop offset="48%" stop-color="${t.accent2}"/>
-      <stop offset="66%" stop-color="${t.fg}"/>
-      <stop offset="86%" stop-color="${t.accent3}"/>
-      <stop offset="100%" stop-color="${t.accent}"/>
-      <animate attributeName="x1" values="-100%;100%" dur="5.2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="100%;300%" dur="5.2s" repeatCount="indefinite"/>
+    <linearGradient id="scanBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.scanBeamColor}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.scanBeamColor}" stop-opacity="${t.scanBeamOp}"/>
+      <stop offset="100%" stop-color="${t.scanBeamColor}" stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="accentLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0"/>
-      <stop offset="22%" stop-color="${t.accent}" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="${t.accent3}" stop-opacity="0.95"/>
-      <stop offset="78%" stop-color="${t.accent2}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="${t.accent2}" stop-opacity="0"/>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="${t.nameStops[0]}"/>
+      <stop offset="28%" stop-color="${t.nameStops[1]}"/>
+      <stop offset="48%" stop-color="${t.nameStops[2]}"/>
+      <stop offset="66%" stop-color="${t.nameStops[3]}"/>
+      <stop offset="86%" stop-color="${t.nameStops[4]}"/>
+      <stop offset="100%" stop-color="${t.nameStops[5]}"/>
+      <animate attributeName="x1" values="-100%;100%" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;300%" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.1"/>
+      <stop offset="25%" stop-color="${t.accent}" stop-opacity="1"/>
+      <stop offset="50%" stop-color="${t.accent3}" stop-opacity="1"/>
+      <stop offset="75%" stop-color="${t.accent2}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${t.accent2}" stop-opacity="0.1"/>
     </linearGradient>
 
     <linearGradient id="topBeam" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${t.accent}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${t.accent2Soft}" stop-opacity="1"/>
+      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="1"/>
       <stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>
     </linearGradient>
 
-    <radialGradient id="coreOrb" cx="36%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#fff4e6"/>
-      <stop offset="25%" stop-color="${t.accentSoft}"/>
-      <stop offset="58%" stop-color="${t.accent}"/>
-      <stop offset="90%" stop-color="${t.accent2}"/>
-      <stop offset="100%" stop-color="${t.bg0}"/>
+    <radialGradient id="coreOrb" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="${isLight ? "#ffedd5" : "#fff4e6"}"/>
+      <stop offset="28%" stop-color="${t.accent}"/>
+      <stop offset="66%" stop-color="${isLight ? "#c2410c" : "#ea580c"}"/>
+      <stop offset="100%" stop-color="${t.accent2}"/>
     </radialGradient>
 
     <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${t.accent}" stop-opacity="1"/>
-      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="${t.accent3}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="${t.accent3}" stop-opacity="1"/>
     </linearGradient>
 
     <linearGradient id="ringStroke2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${t.accent2Soft}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="${t.accent2}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="${isLight ? "0.75" : "0.45"}"/>
     </linearGradient>
 
-    <pattern id="draftGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="${t.grid}" stroke-width="1"/>
+    <pattern id="draftGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="${t.grid}" stroke-width="1"/>
     </pattern>
 
-    <clipPath id="frameClip">
-      <rect x="1" y="1" width="1198" height="412" rx="22"/>
-    </clipPath>
+    <filter id="cardSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="${t.cardShadow}"/>
+    </filter>
 
     <filter id="softGlow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feGaussianBlur stdDeviation="${isLight ? "4" : "7"}" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
+    <clipPath id="frameClip">
+      <rect x="1" y="1" width="998" height="402" rx="20"/>
+    </clipPath>
   </defs>
 
   <style>
-    .scan-beam { animation: scanMove 6.5s ease-in-out infinite; }
+    .scan-beam { animation: scanMove 5.8s ease-in-out infinite; }
     @keyframes scanMove {
-      0%   { transform: translateX(-280px); opacity: 0; }
-      12%  { opacity: 0.75; }
-      85%  { opacity: 0.75; }
-      100% { transform: translateX(1280px); opacity: 0; }
+      0%   { transform: translateX(-240px); opacity: 0; }
+      14%  { opacity: 1; }
+      86%  { opacity: 1; }
+      100% { transform: translateX(1060px); opacity: 0; }
     }
-
-    .pulse-dot { animation: pulseFade 1.5s ease-in-out infinite; }
-    @keyframes pulseFade {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
+    .pulse-dot { animation: pulseFade 1.4s ease-in-out infinite; }
+    @keyframes pulseFade { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
     .role-0 { animation: roleCycle 14s ease-in-out infinite 0s; }
     .role-1 { animation: roleCycle 14s ease-in-out infinite -10.5s; }
@@ -374,295 +408,265 @@ function buildHeroSvg(t, metrics) {
       100% { opacity: 1; transform: translateY(0px); }
     }
 
-    .caret-blink { animation: blink 0.85s step-end infinite; }
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
+    .caret-blink { animation: blink 0.8s step-end infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-    .wave-dash {
-      stroke-dasharray: 22 10;
-      animation: dashFlow 2.2s linear infinite;
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -128; }
-    }
+    .wave-dash { stroke-dasharray: 22 10; animation: dashFlow 2.0s linear infinite; }
+    @keyframes dashFlow { to { stroke-dashoffset: -128; } }
 
-    .float-core { animation: floatY 4.4s ease-in-out infinite; }
-    .bob-1 { animation: bobSm 3.6s ease-in-out infinite 0s; }
-    .bob-2 { animation: bobSm 4.0s ease-in-out infinite 0.9s; }
-    .bob-3 { animation: bobSm 3.8s ease-in-out infinite 1.8s; }
-    .bob-4 { animation: bobSm 4.2s ease-in-out infinite 2.6s; }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-8px); }
-    }
-    @keyframes bobSm {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-5px); }
-    }
+    .float-core { animation: floatY 4.0s ease-in-out infinite; }
+    .bob-1 { animation: bobSm 3.4s ease-in-out infinite 0s; }
+    .bob-2 { animation: bobSm 3.8s ease-in-out infinite 0.8s; }
+    .bob-3 { animation: bobSm 3.6s ease-in-out infinite 1.6s; }
+    .bob-4 { animation: bobSm 4.0s ease-in-out infinite 2.4s; }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes bobSm  { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
   </style>
 
   <g clip-path="url(#frameClip)">
-    <rect width="1200" height="414" fill="url(#bgGrad)"/>
-    <rect width="1200" height="414" fill="url(#draftGrid)"/>
+    <rect width="1000" height="404" fill="url(#bgGrad)"/>
+    <rect width="1000" height="404" fill="url(#draftGrid)"/>
 
-    <!-- Drifting Feathered Aurora Orbs -->
-    <ellipse cx="220" cy="70" rx="480" ry="265" fill="url(#aurora1)">
-      <animate attributeName="cx" values="180;310;180" dur="10s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="55;125;55" dur="8s" repeatCount="indefinite"/>
+    <!-- Drifting Aurora Orbs -->
+    <ellipse cx="190" cy="70" rx="410" ry="240" fill="url(#aurora1)">
+      <animate attributeName="cx" values="150;270;150" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="55;120;55" dur="7.5s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="980" cy="320" rx="460" ry="255" fill="url(#aurora2)">
-      <animate attributeName="cx" values="1010;880;1010" dur="11s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="335;255;335" dur="9s" repeatCount="indefinite"/>
+    <ellipse cx="830" cy="310" rx="390" ry="230" fill="url(#aurora2)">
+      <animate attributeName="cx" values="860;740;860" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="325;250;325" dur="8.5s" repeatCount="indefinite"/>
     </ellipse>
 
-    <!-- Sweeping Vertical Holographic Scan Beam -->
-    <rect class="scan-beam" x="0" y="0" width="240" height="414" fill="url(#aurora2)" opacity="0.26"/>
+    <!-- Sweeping Vertical Holographic Scan Band -->
+    <rect class="scan-beam" x="0" y="0" width="180" height="404" fill="url(#scanBand)"/>
 
     <!-- Twinkling Starfield -->
     ${stars
       .map(
-        ([cx, cy, r, op, dur], i) => `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${i % 3 === 0 ? t.accentSoft : i % 3 === 1 ? t.accent2Soft : t.accent3}" opacity="${op}">
-      <animate attributeName="opacity" values="${op};0.1;${op}" dur="${dur}s" repeatCount="indefinite"/>
+        ([cx, cy, r, dur], i) => `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${i % 3 === 0 ? t.accent : i % 3 === 1 ? t.accent2 : t.accent3}">
+      <animate attributeName="opacity" values="${t.sparkOp};0.15;${t.sparkOp}" dur="${dur}s" repeatCount="indefinite"/>
       <animate attributeName="r" values="${r};${(r * 1.45).toFixed(1)};${r}" dur="${dur}s" repeatCount="indefinite"/>
     </circle>`
       )
       .join("")}
 
-    <!-- Rising Ambient Code Sparks -->
+    <!-- Rising Ambient Sparks -->
     ${risingSparks
       .map(
         ([x, y, r, dur, delay, col]) => `
     <circle cx="${x}" cy="${y}" r="${r}" fill="${col}">
-      <animate attributeName="cy" values="${y};64" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.85;0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="${y};58" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;${t.sparkOp};0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
     </circle>`
       )
       .join("")}
 
-    <!-- Top Studio Status Bar -->
-    <rect x="0" y="0" width="1200" height="44" fill="${t.termBar}" fill-opacity="${isDark ? "0.76" : "0.82"}"/>
-    <line x1="0" y1="44" x2="1200" y2="44" stroke="${t.border}" stroke-width="1"/>
-    <line x1="0" y1="1.5" x2="1200" y2="1.5" stroke="url(#accentLine)" stroke-width="2.5"/>
-    <!-- Animated laser runner along top border -->
-    <rect x="-180" y="0" width="180" height="3" fill="url(#topBeam)">
-      <animate attributeName="x" values="-180;1260" dur="4.4s" repeatCount="indefinite"/>
+    <!-- Top Status Chrome -->
+    <rect x="0" y="0" width="1000" height="44" fill="${t.termBar}"/>
+    <line x1="0" y1="44" x2="1000" y2="44" stroke="${t.border}" stroke-width="1.2"/>
+    <line x1="0" y1="1.5" x2="1000" y2="1.5" stroke="url(#accentLine)" stroke-width="3"/>
+    <rect x="-180" y="0" width="180" height="3.5" fill="url(#topBeam)">
+      <animate attributeName="x" values="-180;1060" dur="3.8s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Status Indicators & Live Equalizer -->
-    <circle cx="28" cy="22" r="5" fill="${t.accent}"/>
-    <circle cx="46" cy="22" r="5" fill="${t.accent3}"/>
-    <circle cx="64" cy="22" r="5" fill="${t.accent2}"/>
+    <!-- Window Dots & Status -->
+    <circle cx="26" cy="22" r="5.5" fill="${t.accent}"/>
+    <circle cx="44" cy="22" r="5.5" fill="${t.accent3}"/>
+    <circle cx="62" cy="22" r="5.5" fill="${t.accent2}"/>
+    <circle class="pulse-dot" cx="92" cy="22" r="4.5" fill="#16a34a"/>
+    <text x="105" y="26.5" font-family="${MONO}" font-size="12.5" font-weight="700" letter-spacing="1.1" fill="${t.fg}">SHAMSUDDOHA // DEV STUDIO</text>
 
-    <circle class="pulse-dot" cx="96" cy="22" r="4.2" fill="#22c55e"/>
-    <text x="109" y="26" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.fgSoft}">SHAMSUDDOHA // DEV STUDIO LIVE</text>
-
-    <text x="600" y="26" text-anchor="middle" font-family="${MONO}" font-size="11" letter-spacing="1.2" fill="${t.muted}">IIT · NSTU  |  B.SC. SOFTWARE ENGINEERING</text>
-
-    <!-- Live Animated Equalizer Bars in Top-Right HUD -->
-    <g transform="translate(888, 14)">
+    <!-- Live Equalizer Bars -->
+    <g transform="translate(622, 13)">
       ${[
-        [0, 16, "0.9s", t.accent],
-        [5, 16, "0.65s", t.accentSoft],
-        [10, 16, "1.1s", t.accent2],
-        [15, 16, "0.75s", t.accent2Soft],
-        [20, 16, "0.95s", t.accent3],
+        [0, 17, "0.85s", t.accent],
+        [6, 17, "0.60s", t.accentSoft],
+        [12, 17, "1.05s", t.accent2],
+        [18, 17, "0.70s", t.accent2Soft],
+        [24, 17, "0.90s", t.accent3],
       ]
         .map(
           ([x, maxH, dur, col]) => `
-      <rect x="${x}" y="4" width="3" height="12" rx="1.5" fill="${col}">
-        <animate attributeName="height" values="4;${maxH};6;13;4" dur="${dur}" repeatCount="indefinite"/>
-        <animate attributeName="y" values="12;0;10;3;12" dur="${dur}" repeatCount="indefinite"/>
+      <rect x="${x}" y="4" width="3.5" height="12" rx="1.75" fill="${col}">
+        <animate attributeName="height" values="4;${maxH};6;14;4" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y" values="13;0;11;3;13" dur="${dur}" repeatCount="indefinite"/>
       </rect>`
         )
         .join("")}
     </g>
-    <text x="1168" y="26" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="1.1" fill="${t.accent2}">NOAKHALI, BD · 22.87°N 91.10°E</text>
-
-    <!-- Corner Registration Brackets -->
-    <path d="M22 68 L22 58 L32 58" stroke="${t.accent}" stroke-width="1.6" stroke-opacity="0.8"/>
-    <path d="M1178 68 L1178 58 L1168 58" stroke="${t.accent2}" stroke-width="1.6" stroke-opacity="0.8"/>
-    <path d="M22 388 L22 398 L32 398" stroke="${t.accent2}" stroke-width="1.6" stroke-opacity="0.8"/>
-    <path d="M1178 388 L1178 398 L1168 398" stroke="${t.accent}" stroke-width="1.6" stroke-opacity="0.8"/>
+    <text x="974" y="26.5" text-anchor="end" font-family="${MONO}" font-size="12.5" font-weight="700" letter-spacing="0.7" fill="${t.accent2Soft}">NOAKHALI, BD · IIT NSTU</text>
 
     <!-- LEFT CONTENT STAGE -->
-    <g transform="translate(56, 92)">
-      <rect x="0" y="0" width="346" height="28" rx="14" fill="${t.bgPill}" stroke="${t.borderStrong}" stroke-width="1"/>
-      <circle cx="16" cy="14" r="4" fill="${t.accent}">
-        <animate attributeName="r" values="3.2;5.4;3.2" dur="1.8s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="1;0.45;1" dur="1.8s" repeatCount="indefinite"/>
+    <g transform="translate(42, 70)">
+      <!-- Eyebrow Pill -->
+      <rect x="0" y="0" width="352" height="30" rx="15" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.2" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+      <circle cx="17" cy="15" r="4.5" fill="${t.accent}">
+        <animate attributeName="r" values="3.5;5.8;3.5" dur="1.7s" repeatCount="indefinite"/>
       </circle>
-      <text x="29" y="18.2" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.2" fill="${t.fgSoft}">HELLO WORLD  ·  BUILDING DIGITAL SYSTEMS</text>
+      <text x="31" y="19.5" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="${t.fgSoft}">HELLO WORLD · BUILDING SYSTEMS</text>
 
-      <!-- Animated Gradient Display Name -->
-      <text x="0" y="96" font-family="${SANS}" font-size="60" font-weight="800" letter-spacing="-1.6" fill="url(#nameGrad)">Md. Shamsuddoha</text>
+      <!-- Large Display Name -->
+      <text x="0" y="88" font-family="${SANS}" font-size="54" font-weight="800" letter-spacing="-1.4" fill="url(#nameGrad)">Md. Shamsuddoha</text>
 
       <!-- Subtitle -->
-      <text x="2" y="126" font-family="${MONO}" font-size="14" font-weight="600" letter-spacing="0.7" fill="${t.muted}">@shamsuddoha123  ·  Architecting Full-Stack Web, Flutter &amp; Applied AI</text>
+      <text x="2" y="118" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="0.4" fill="${t.muted}">@shamsuddoha123 · Full-Stack Web, Flutter &amp; Applied AI</text>
 
-      <!-- Animated Self-Hosted Role Cyclist Bar -->
-      <rect x="0" y="146" width="668" height="46" rx="12" fill="${t.termBg}" stroke="${t.borderStrong}" stroke-width="1"/>
-      <rect x="0" y="146" width="4" height="46" rx="2" fill="${t.accent}">
-        <animate attributeName="fill" values="${t.accent};${t.accent2};${t.accent3};${t.accent}" dur="7s" repeatCount="indefinite"/>
+      <!-- Animated Role Bar -->
+      <rect x="0" y="136" width="584" height="48" rx="12" fill="${t.termBg}" stroke="${t.borderStrong}" stroke-width="1.3" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+      <rect x="0" y="136" width="5" height="48" rx="2.5" fill="${t.accent}">
+        <animate attributeName="fill" values="${t.accent};${t.accent2};${t.accent3};${t.accent}" dur="6s" repeatCount="indefinite"/>
       </rect>
-      <text x="18" y="174" font-family="${MONO}" font-size="15" font-weight="700" fill="${t.accent2}">&gt;_</text>
+      <text x="18" y="165.5" font-family="${MONO}" font-size="15.5" font-weight="800" fill="${t.accent2}">&gt;_</text>
 
-      <g font-family="${MONO}" font-size="15.5" font-weight="600" fill="${t.fg}">
+      <g font-family="${MONO}" font-size="15" font-weight="700" fill="${t.fg}">
         ${roles
-          .map(
-            (role, idx) =>
-              `<text class="role-${idx}" x="48" y="174.5">${esc(role)}</text>`
-          )
+          .map((role, idx) => `<text class="role-${idx}" x="48" y="165.5">${esc(role)}</text>`)
           .join("\n        ")}
       </g>
-      <rect class="caret-blink" x="644" y="160" width="9" height="18" rx="2" fill="${t.accent}"/>
+      <rect class="caret-blink" x="558" y="151" width="9.5" height="19" rx="2" fill="${t.accent}"/>
 
-      <!-- 4 Live Telemetry Stat Cards with Animated Top Shimmer Bars -->
-      <g transform="translate(0, 212)">
+      <!-- 4 Bold Stat Cards -->
+      <g transform="translate(0, 202)">
         ${statsPills
           .map((s, i) => {
-            const x = i * 170;
+            const x = i * 149;
             return `
         <g transform="translate(${x}, 0)">
-          <rect width="158" height="62" rx="12" fill="${t.bgCard}" stroke="${t.border}" stroke-width="1"/>
-          <rect x="12" y="0" width="44" height="2.8" rx="1.4" fill="${s.col}">
-            <animate attributeName="x" values="12;102;12" dur="${(3.8 + i * 0.6).toFixed(1)}s" repeatCount="indefinite"/>
+          <rect width="138" height="72" rx="13" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.2" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+          <rect x="10" y="1" width="42" height="3.5" rx="1.75" fill="${s.col}">
+            <animate attributeName="x" values="10;86;10" dur="${(3.4 + i * 0.5).toFixed(1)}s" repeatCount="indefinite"/>
           </rect>
-          <text x="16" y="31" font-family="${SANS}" font-size="22" font-weight="800" fill="${t.fg}">${esc(s.val)}</text>
-          <text x="16" y="49" font-family="${MONO}" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="${t.muted}">${esc(s.lbl)}</text>
+          <text x="14" y="38" font-family="${SANS}" font-size="27" font-weight="800" fill="${t.fg}">${esc(s.val)}</text>
+          <text x="14" y="58" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="0.5" fill="${t.muted}">${esc(s.lbl)}</text>
         </g>`;
           })
           .join("")}
       </g>
     </g>
 
-    <!-- RIGHT SIDE HYPER-ANIMATED 3D ORBITAL CORE -->
-    <g transform="translate(970, 220)">
-      <!-- Triple Expanding Radar Pulse Ripples -->
-      <circle cx="0" cy="0" r="64" stroke="${t.accent}" stroke-width="1.2" fill="none">
-        <animate attributeName="r" values="58;154" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.65;0" dur="3.6s" repeatCount="indefinite"/>
+    <!-- RIGHT SIDE HYPER-ANIMATED 3D ORBITAL CORE (Bold & unmistakable in BOTH Light & Dark!) -->
+    <g transform="translate(806, 212)">
+      <!-- Triple High-Visibility Radar Pulse Ripples -->
+      <circle cx="0" cy="0" r="56" stroke="${t.accent}" stroke-width="${t.radarStrokeW}" fill="none">
+        <animate attributeName="r" values="52;142" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${t.radarOp};0" dur="3.4s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="0" cy="0" r="64" stroke="${t.accent2}" stroke-width="1.2" fill="none">
-        <animate attributeName="r" values="58;154" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.65;0" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="56" stroke="${t.accent2}" stroke-width="${t.radarStrokeW}" fill="none">
+        <animate attributeName="r" values="52;142" dur="3.4s" begin="1.13s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${t.radarOp};0" dur="3.4s" begin="1.13s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="0" cy="0" r="64" stroke="${t.accent3}" stroke-width="1.1" fill="none">
-        <animate attributeName="r" values="58;154" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.55;0" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- Dual Counter-Rotating Calibration Rings -->
-      <circle cx="0" cy="0" r="144" stroke="${t.borderStrong}" stroke-width="1.1" stroke-dasharray="5 7" fill="none">
-        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="32s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="0" cy="0" r="128" stroke="${t.accent2}" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="16 12" fill="none">
-        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="22s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="56" stroke="${t.accent3}" stroke-width="${t.radarStrokeW}" fill="none">
+        <animate attributeName="r" values="52;142" dur="3.4s" begin="2.26s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${t.radarOp};0" dur="3.4s" begin="2.26s" repeatCount="indefinite"/>
       </circle>
 
-      <!-- Gyroscopic Orbit Ring 1 (fast dual satellites) -->
+      <!-- Dual Counter-Rotating Calibration Dials -->
+      <circle cx="0" cy="0" r="134" stroke="${t.borderStrong}" stroke-width="${isLight ? "1.6" : "1.2"}" stroke-dasharray="6 7" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="118" stroke="${t.accent2}" stroke-opacity="${isLight ? "0.55" : "0.35"}" stroke-width="1.5" stroke-dasharray="14 10" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="18s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Gyroscopic Orbit Ring 1 -->
       <g transform="rotate(-24)">
-        <ellipse cx="0" cy="0" rx="136" ry="52" stroke="url(#ringStroke)" stroke-width="2" fill="none"/>
-        <circle r="6.5" fill="${t.accent}" filter="url(#softGlow)">
-          <animateMotion dur="5.4s" repeatCount="indefinite" path="M -136 0 A 136 52 0 1 0 136 0 A 136 52 0 1 0 -136 0"/>
+        <ellipse cx="0" cy="0" rx="126" ry="48" stroke="url(#ringStroke)" stroke-width="${isLight ? "2.6" : "2.1"}" fill="none"/>
+        <circle r="7.5" fill="${t.accent}" stroke="${isLight ? "#ffffff" : "none"}" stroke-width="${isLight ? "1.5" : "0"}" filter="url(#softGlow)">
+          <animateMotion dur="5.0s" repeatCount="indefinite" path="M -126 0 A 126 48 0 1 0 126 0 A 126 48 0 1 0 -126 0"/>
         </circle>
-        <circle r="3.5" fill="${t.accentSoft}" opacity="0.65">
-          <animateMotion dur="5.4s" begin="-0.16s" repeatCount="indefinite" path="M -136 0 A 136 52 0 1 0 136 0 A 136 52 0 1 0 -136 0"/>
+        <circle r="4.2" fill="${t.accent3}" opacity="0.8">
+          <animateMotion dur="5.0s" begin="-0.15s" repeatCount="indefinite" path="M -126 0 A 126 48 0 1 0 126 0 A 126 48 0 1 0 -126 0"/>
         </circle>
       </g>
 
       <!-- Gyroscopic Orbit Ring 2 -->
       <g transform="rotate(34)">
-        <ellipse cx="0" cy="0" rx="126" ry="48" stroke="url(#ringStroke2)" stroke-width="1.8" stroke-dasharray="12 6" fill="none"/>
-        <circle r="6" fill="${t.accent2Soft}" filter="url(#softGlow)">
-          <animateMotion dur="6.8s" repeatCount="indefinite" path="M 126 0 A 126 48 0 1 1 -126 0 A 126 48 0 1 1 126 0"/>
-        </circle>
-        <circle r="3.2" fill="${t.accent2}" opacity="0.6">
-          <animateMotion dur="6.8s" begin="-0.18s" repeatCount="indefinite" path="M 126 0 A 126 48 0 1 1 -126 0 A 126 48 0 1 1 126 0"/>
+        <ellipse cx="0" cy="0" rx="118" ry="44" stroke="url(#ringStroke2)" stroke-width="${isLight ? "2.4" : "1.9"}" stroke-dasharray="12 6" fill="none"/>
+        <circle r="7" fill="${t.accent2}" stroke="${isLight ? "#ffffff" : "none"}" stroke-width="${isLight ? "1.5" : "0"}" filter="url(#softGlow)">
+          <animateMotion dur="6.4s" repeatCount="indefinite" path="M 118 0 A 118 44 0 1 1 -118 0 A 118 44 0 1 1 118 0"/>
         </circle>
       </g>
 
       <!-- Gyroscopic Orbit Ring 3 -->
       <g transform="rotate(86)">
-        <ellipse cx="0" cy="0" rx="112" ry="42" stroke="${t.accent3}" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
-        <circle r="5" fill="${t.accent3}" filter="url(#softGlow)">
-          <animateMotion dur="8.2s" repeatCount="indefinite" path="M -112 0 A 112 42 0 1 0 112 0 A 112 42 0 1 0 -112 0"/>
+        <ellipse cx="0" cy="0" rx="104" ry="38" stroke="${t.accent3}" stroke-opacity="${isLight ? "0.85" : "0.6"}" stroke-width="${isLight ? "2" : "1.5"}" fill="none"/>
+        <circle r="6" fill="${t.accent3}" stroke="${isLight ? "#ffffff" : "none"}" stroke-width="${isLight ? "1.5" : "0"}">
+          <animateMotion dur="7.6s" repeatCount="indefinite" path="M -104 0 A 104 38 0 1 0 104 0 A 104 38 0 1 0 -104 0"/>
         </circle>
       </g>
 
-      <!-- Breathing Core Sphere + Spinning Wireframe Meridians -->
+      <!-- Breathing Core Sphere -->
       <g class="float-core">
-        <circle cx="0" cy="0" r="64" fill="${t.accent}" opacity="${isDark ? "0.24" : "0.14"}" filter="url(#softGlow)">
-          <animate attributeName="r" values="56;72;56" dur="3.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="60" fill="${t.accent}" opacity="${isLight ? "0.26" : "0.26"}" filter="url(#softGlow)">
+          <animate attributeName="r" values="52;68;52" dur="3.0s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="0" cy="0" r="52" fill="url(#coreOrb)" stroke="${t.borderStrong}" stroke-width="1.3"/>
-        <ellipse cx="0" cy="0" rx="52" ry="18" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.1" fill="none"/>
-        <ellipse cx="0" cy="0" rx="22" ry="52" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.1" fill="none">
-          <animate attributeName="rx" values="8;46;8" dur="4.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="48" fill="url(#coreOrb)" stroke="${isLight ? "#ffffff" : t.borderStrong}" stroke-width="2"/>
+        <ellipse cx="0" cy="0" rx="48" ry="16" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" fill="none"/>
+        <ellipse cx="0" cy="0" rx="20" ry="48" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" fill="none">
+          <animate attributeName="rx" values="7;42;7" dur="3.8s" repeatCount="indefinite"/>
         </ellipse>
-        <ellipse cx="0" cy="0" rx="44" ry="52" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" fill="none">
-          <animate attributeName="rx" values="46;8;46" dur="4.2s" repeatCount="indefinite"/>
+        <ellipse cx="0" cy="0" rx="40" ry="48" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.1" fill="none">
+          <animate attributeName="rx" values="42;7;42" dur="3.8s" repeatCount="indefinite"/>
         </ellipse>
-        <line x1="-52" y1="0" x2="52" y2="0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>
-        <text x="0" y="9" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="800" letter-spacing="1.5" fill="#ffffff">MS</text>
+        <text x="0" y="9" text-anchor="middle" font-family="${SANS}" font-size="25" font-weight="800" letter-spacing="1.5" fill="#ffffff">MS</text>
       </g>
 
-      <!-- Floating Bobbing Domain Micro-Tags (nested g so zero transform override!) -->
-      <g transform="translate(-148, -106)">
+      <!-- Floating Bobbing Domain Pills -->
+      <g transform="translate(-142, -104)">
         <g class="bob-1">
-          <rect width="78" height="24" rx="12" fill="${t.bgCard}" stroke="${t.accent}" stroke-opacity="0.75" stroke-width="1.1"/>
-          <text x="39" y="15.5" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.fg}">FLUTTER</text>
+          <rect width="84" height="28" rx="14" fill="${t.bgCard}" stroke="${t.accent}" stroke-width="1.6" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+          <text x="42" y="18.5" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">FLUTTER</text>
         </g>
       </g>
-      <g transform="translate(88, -114)">
+      <g transform="translate(64, -112)">
         <g class="bob-2">
-          <rect width="80" height="24" rx="12" fill="${t.bgCard}" stroke="${t.accent2}" stroke-opacity="0.75" stroke-width="1.1"/>
-          <text x="40" y="15.5" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.fg}">NEXT.JS</text>
+          <rect width="86" height="28" rx="14" fill="${t.bgCard}" stroke="${t.accent2}" stroke-width="1.6" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+          <text x="43" y="18.5" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">NEXT.JS</text>
         </g>
       </g>
-      <g transform="translate(-156, 86)">
+      <g transform="translate(-144, 80)">
         <g class="bob-3">
-          <rect width="76" height="24" rx="12" fill="${t.bgCard}" stroke="${t.accent3}" stroke-opacity="0.8" stroke-width="1.1"/>
-          <text x="38" y="15.5" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.fg}">AI / ML</text>
+          <rect width="82" height="28" rx="14" fill="${t.bgCard}" stroke="${t.accent3}" stroke-width="1.6" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+          <text x="41" y="18.5" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">AI / ML</text>
         </g>
       </g>
-      <g transform="translate(90, 92)">
+      <g transform="translate(66, 86)">
         <g class="bob-4">
-          <rect width="84" height="24" rx="12" fill="${t.bgCard}" stroke="${t.accent}" stroke-opacity="0.75" stroke-width="1.1"/>
-          <text x="42" y="15.5" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.fg}">NEST.JS</text>
+          <rect width="88" height="28" rx="14" fill="${t.bgCard}" stroke="${t.accent}" stroke-width="1.6" ${isLight ? 'filter="url(#cardSh)"' : ""}/>
+          <text x="44" y="18.5" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">NEST.JS</text>
         </g>
       </g>
     </g>
 
-    <!-- Bottom Live Telemetry Signal Line with Traveling Spark Dot -->
-    <path class="wave-dash" d="M 56 395 L 420 395 L 442 385 L 460 402 L 478 395 L 730 395 L 750 386 L 766 402 L 784 395 L 1144 395" stroke="url(#accentLine)" stroke-width="1.8" fill="none" opacity="0.85"/>
-    <circle r="3.5" fill="${t.accent2Soft}" filter="url(#softGlow)">
-      <animateMotion dur="4.2s" repeatCount="indefinite" path="M 56 395 L 420 395 L 442 385 L 460 402 L 478 395 L 730 395 L 750 386 L 766 402 L 784 395 L 1144 395"/>
+    <!-- Bottom Animated Telemetry Line + Racing Spark -->
+    <path class="wave-dash" d="M 42 384 L 350 384 L 370 374 L 386 392 L 404 384 L 620 384 L 638 374 L 654 392 L 672 384 L 958 384" stroke="url(#accentLine)" stroke-width="${isLight ? "2.4" : "1.9"}" fill="none"/>
+    <circle r="4.5" fill="${t.accent2}" stroke="${isLight ? "#ffffff" : "none"}" stroke-width="${isLight ? "1.5" : "0"}">
+      <animateMotion dur="3.8s" repeatCount="indefinite" path="M 42 384 L 350 384 L 370 374 L 386 392 L 404 384 L 620 384 L 638 374 L 654 392 L 672 384 L 958 384"/>
     </circle>
   </g>
 
-  <rect x="1" y="1" width="1198" height="412" rx="22" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="402" rx="20" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   2. HYPER-ANIMATED LIVE TERMINAL — ROW-BY-ROW SCANNER + GLASS BEAM
+   2. LIVE TERMINAL (1000 x 304) — CRISP 14px READOUT + HIGH-CONTRAST SCANNER
    ============================================================================ */
 function buildTerminalSvg(t) {
+  const isLight = t.mode === "light";
   const lines = [
-    { key: "role", val: "Full Stack & Flutter Developer  ·  AI/ML & Vision Builder", col: t.fg },
+    { key: "role", val: "Full Stack & Flutter Dev · AI/ML & Vision Builder", col: t.fg },
     { key: "education", val: "B.Sc. (Hons) Software Engineering @ IIT, NSTU", col: t.accent2Soft },
-    { key: "flagships", val: "ParkFinity  ·  KhaiKhai  ·  ExchangeBD  ·  Fire Detection AI", col: t.fg },
-    { key: "awards", val: "Champion ARC 2.0  ·  Runner-Up IUT Automech  ·  Bronze ISIF", col: t.accent3 },
-    { key: "philosophy", val: "\"Clean architecture underneath; interfaces users genuinely enjoy.\"", col: t.fgSoft },
-    { key: "status", val: "[OPEN]  Ready for SWE, Full-Stack & Flutter collaborations", col: t.accent },
+    { key: "flagships", val: "ParkFinity · KhaiKhai · ExchangeBD · Fire Detection", col: t.fg },
+    { key: "awards", val: "Champion ARC 2.0 · Runner-Up IUT Automech · ISIF", col: t.accent3 },
+    { key: "craft", val: "\"Clean architecture underneath; delight on top.\"", col: t.fgSoft },
+    { key: "status", val: "[OPEN] Ready for SWE, Full-Stack & Flutter roles", col: t.accent },
   ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="278" viewBox="0 0 1200 278" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="304" viewBox="0 0 1000 304" fill="none">
   <defs>
-    <linearGradient id="tBg" x1="0" y1="0" x2="1200" y2="278" gradientUnits="userSpaceOnUse">
+    <linearGradient id="tBg" x1="0" y1="0" x2="1000" y2="304" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.termBg}"/>
       <stop offset="100%" stop-color="${t.bg1}"/>
     </linearGradient>
@@ -671,12 +675,12 @@ function buildTerminalSvg(t) {
       <stop offset="100%" stop-color="${t.accent2}"/>
     </linearGradient>
     <linearGradient id="glassSweep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${t.accent2}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="${t.accent2}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${t.crtSweepColor}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.crtSweepColor}" stop-opacity="${t.crtSweepOp}"/>
+      <stop offset="100%" stop-color="${t.crtSweepColor}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="termClip">
-      <rect x="1" y="1" width="1198" height="276" rx="18"/>
+      <rect x="1" y="1" width="998" height="302" rx="18"/>
     </clipPath>
   </defs>
 
@@ -688,147 +692,136 @@ function buildTerminalSvg(t) {
     .t-a3 { animation-delay: 2.4s; }
     .t-a4 { animation-delay: 3.2s; }
     .t-a5 { animation-delay: 4.0s; }
-    @keyframes arrowPulse {
-      0%, 100% { opacity: 0.35; }
-      14%      { opacity: 1; }
-      30%      { opacity: 0.35; }
-    }
-    .blink-c { animation: cBlink 0.85s step-end infinite; }
-    @keyframes cBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .sweep-bar { animation: barSweep 3.4s ease-in-out infinite; }
-    @keyframes barSweep {
-      0% { transform: translateX(0px); }
-      50% { transform: translateX(132px); }
-      100% { transform: translateX(0px); }
-    }
+    @keyframes arrowPulse { 0%, 100% { opacity: 0.4; } 15% { opacity: 1; } 32% { opacity: 0.4; } }
+    .blink-c { animation: cBlink 0.8s step-end infinite; }
+    @keyframes cBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .sweep-bar { animation: barSweep 3.2s ease-in-out infinite; }
+    @keyframes barSweep { 0% { transform: translateX(0px); } 50% { transform: translateX(118px); } 100% { transform: translateX(0px); } }
   </style>
 
   <g clip-path="url(#termClip)">
-    <rect width="1200" height="278" fill="url(#tBg)"/>
+    <rect width="1000" height="304" fill="url(#tBg)"/>
 
-    <!-- Subtle vertical CRT scan beam sweeping smoothly through console -->
-    <rect x="0" y="40" width="1200" height="44" fill="url(#glassSweep)">
-      <animate attributeName="y" values="36;278" dur="5.8s" repeatCount="indefinite"/>
+    <!-- Visible vertical CRT scanner sweep -->
+    <rect x="0" y="42" width="1000" height="48" fill="url(#glassSweep)">
+      <animate attributeName="y" values="38;304" dur="5.2s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Title Bar -->
-    <rect width="1200" height="40" fill="${t.termBar}"/>
-    <line x1="0" y1="40" x2="1200" y2="40" stroke="${t.border}" stroke-width="1"/>
-    <circle cx="24" cy="20" r="5.5" fill="#ef4444" fill-opacity="0.88"/>
-    <circle cx="44" cy="20" r="5.5" fill="#eab308" fill-opacity="0.88"/>
-    <circle cx="64" cy="20" r="5.5" fill="#22c55e" fill-opacity="0.88"/>
+    <rect width="1000" height="42" fill="${t.termBar}"/>
+    <line x1="0" y1="42" x2="1000" y2="42" stroke="${t.border}" stroke-width="1.2"/>
+    <circle cx="24" cy="21" r="5.8" fill="#ef4444"/>
+    <circle cx="44" cy="21" r="5.8" fill="#eab308"/>
+    <circle cx="64" cy="21" r="5.8" fill="#22c55e"/>
+    <text x="500" y="25.5" text-anchor="middle" font-family="${MONO}" font-size="13" font-weight="700" fill="${t.fgSoft}">zsh — shamsuddoha@nstu-iit: ~/workspace</text>
+    <text x="974" y="25.5" text-anchor="end" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${t.accent2Soft}">UTF-8 · EN/BN</text>
 
-    <text x="600" y="24" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="600" fill="${t.muted}">zsh  —  shamsuddoha@nstu-iit: ~/workspace</text>
-    <text x="1174" y="24" text-anchor="end" font-family="${MONO}" font-size="11" font-weight="700" fill="${t.accent2}">UTF-8 · EN/BN</text>
-
-    <!-- Left Architectural Monogram Badge with Dual Spinning Rings & Orbiting Spark -->
-    <g transform="translate(132, 158)">
-      <circle cx="0" cy="0" r="72" fill="${t.bgCard}" stroke="${t.border}" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="62" stroke="url(#tAccent)" stroke-width="2.2" stroke-dasharray="16 8" fill="none">
-        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+    <!-- Left Monogram Emblem -->
+    <g transform="translate(114, 172)">
+      <circle cx="0" cy="0" r="68" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="58" stroke="url(#tAccent)" stroke-width="2.6" stroke-dasharray="16 8" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="13s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="0" cy="0" r="49" stroke="${t.accent2}" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 6" fill="none">
-        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="10s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="45" stroke="${t.accent2}" stroke-opacity="${isLight ? "0.7" : "0.45"}" stroke-width="1.8" stroke-dasharray="5 6" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="9s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="62" cy="0" r="3.8" fill="${t.accent}">
-        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6s" repeatCount="indefinite"/>
+      <circle cx="58" cy="0" r="4.5" fill="${t.accent}">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5.5s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="-49" cy="0" r="3" fill="${t.accent2Soft}">
-        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="8s" repeatCount="indefinite"/>
+      <circle cx="-45" cy="0" r="3.6" fill="${t.accent2}">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="7.5s" repeatCount="indefinite"/>
       </circle>
-      <text x="0" y="8" text-anchor="middle" font-family="${SANS}" font-size="30" font-weight="800" fill="${t.fg}">MS</text>
-      <text x="0" y="26" text-anchor="middle" font-family="${MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="${t.accent}">DEV.LAB</text>
+      <text x="0" y="8" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="800" fill="${t.fg}">MS</text>
+      <text x="0" y="26" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="${t.accent}">DEV.LAB</text>
     </g>
 
     <!-- Vertical Divider -->
-    <line x1="248" y1="62" x2="248" y2="246" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="210" y1="62" x2="210" y2="274" stroke="${t.borderStrong}" stroke-width="1.2" stroke-dasharray="4 4"/>
 
-    <!-- Command Prompt Header & Animated Row Highlighter -->
-    <g transform="translate(278, 76)">
-      <!-- Smooth stepping active row highlight bar -->
-      <rect x="-10" y="13" width="888" height="23" rx="6" fill="${t.scanHighlight}">
-        <animate attributeName="y" values="13;39;65;91;117;143;13" keyTimes="0;0.166;0.333;0.5;0.666;0.833;1" dur="7.2s" repeatCount="indefinite"/>
-      </rect>
+    <!-- Command Readout -->
+    <g transform="translate(234, 78)">
+      <!-- High-visibility stepping active row band + bright left marker -->
+      <g>
+        <rect x="-10" y="13" width="746" height="25" rx="6" fill="${t.scanHighlight}"/>
+        <rect x="-10" y="13" width="3.5" height="25" rx="1.75" fill="${t.accent}"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 28;0 56;0 84;0 112;0 140;0 0" keyTimes="0;0.166;0.333;0.5;0.666;0.833;1" dur="7.2s" repeatCount="indefinite"/>
+      </g>
 
-      <text x="0" y="0" font-family="${MONO}" font-size="13.5" font-weight="700">
-        <tspan fill="${t.accent2}">shamsuddoha@dev</tspan>
+      <text x="0" y="0" font-family="${MONO}" font-size="14.5" font-weight="800">
+        <tspan fill="${t.accent2Soft}">shamsuddoha@dev</tspan>
         <tspan fill="${t.muted}">:</tspan>
         <tspan fill="${t.accent}">~</tspan>
         <tspan fill="${t.muted}">$ </tspan>
         <tspan fill="${t.fg}">whoami --verbose --stack</tspan>
       </text>
 
-      <!-- Key-Value Readout Lines -->
       ${lines
         .map((row, idx) => {
-          const y = 30 + idx * 26;
+          const y = 31 + idx * 28;
           return `
-      <g font-family="${MONO}" font-size="13">
-        <text x="0" y="${y}" class="t-arrow t-a${idx}" fill="${t.accent}" font-weight="700">▸</text>
-        <text x="16" y="${y}" fill="${t.muted}" font-weight="700">${esc(row.key)}</text>
-        <text x="108" y="${y}" fill="${t.borderStrong}">::</text>
-        <text x="134" y="${y}" fill="${row.col}" font-weight="${idx === 5 ? "700" : "500"}">${esc(row.val)}</text>
+      <g font-family="${MONO}" font-size="14">
+        <text x="2" y="${y}" class="t-arrow t-a${idx}" fill="${t.accent}" font-weight="800">▸</text>
+        <text x="19" y="${y}" fill="${t.muted}" font-weight="800">${esc(row.key)}</text>
+        <text x="114" y="${y}" fill="${t.borderStrong}" font-weight="700">::</text>
+        <text x="138" y="${y}" fill="${row.col}" font-weight="${idx === 5 || idx === 1 ? "700" : "600"}">${esc(row.val)}</text>
       </g>`;
         })
         .join("")}
 
-      <!-- Live Prompt Cursor -->
-      <text x="0" y="188" font-family="${MONO}" font-size="12.5" fill="${t.muted}">
-        <tspan fill="${t.accent2}" font-weight="700">❯</tspan> Ready to engineer something unforgettable
+      <text x="0" y="204" font-family="${MONO}" font-size="13.5" font-weight="700" fill="${t.fgSoft}">
+        <tspan fill="${t.accent2Soft}" font-weight="800">❯</tspan> Ready to build something unforgettable
       </text>
-      <rect class="blink-c" x="334" y="176" width="8.5" height="15" rx="1.5" fill="${t.accent}"/>
+      <rect class="blink-c" x="336" y="191" width="9" height="16" rx="2" fill="${t.accent}"/>
     </g>
 
-    <!-- Live Bottom Activity Progress Sweep -->
-    <rect x="978" y="252" width="190" height="4" rx="2" fill="${t.barTrack}"/>
-    <rect class="sweep-bar" x="978" y="252" width="58" height="4" rx="2" fill="url(#tAccent)"/>
+    <!-- Bottom Progress Sweep -->
+    <rect x="794" y="274" width="176" height="5" rx="2.5" fill="${t.barTrack}"/>
+    <rect class="sweep-bar" x="794" y="274" width="58" height="5" rx="2.5" fill="url(#tAccent)"/>
   </g>
-  <rect x="1" y="1" width="1198" height="276" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="302" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   3. HYPER-FLUID DUAL-TRACK INFINITE TECH MARQUEE
+   3. DUAL-TRACK INFINITE TECH MARQUEE (1000 x 226) — CRISP 14px PILLS
    ============================================================================ */
 function buildTechOrbitSvg(t) {
+  const isLight = t.mode === "light";
   const row1 = [
-    { name: "TypeScript", color: "#3178C6" },
-    { name: "Next.js 16", color: "#f97316" },
-    { name: "React 19", color: "#06B6D4" },
-    { name: "NestJS", color: "#E0234E" },
-    { name: "Node.js", color: "#22C55E" },
-    { name: "Flutter", color: "#0EA5E9" },
-    { name: "Dart", color: "#00B4AB" },
-    { name: "Python", color: "#EAB308" },
-    { name: "PostgreSQL", color: "#3B82F6" },
-    { name: "Firebase", color: "#F59E0B" },
-    { name: "Supabase", color: "#10B981" },
+    { name: "TypeScript", color: "#2563EB" },
+    { name: "Next.js 16", color: "#EA580C" },
+    { name: "React 19", color: "#0891B2" },
+    { name: "NestJS", color: "#E11D48" },
+    { name: "Node.js", color: "#16A34A" },
+    { name: "Flutter", color: "#0284C7" },
+    { name: "Dart", color: "#0D9488" },
+    { name: "Python", color: "#CA8A04" },
+    { name: "PostgreSQL", color: "#2563EB" },
+    { name: "Firebase", color: "#D97706" },
+    { name: "Supabase", color: "#059669" },
     { name: "Docker", color: "#0284C7" },
   ];
 
   const row2 = [
-    { name: "TensorFlow", color: "#FF6F00" },
-    { name: "OpenCV", color: "#14B8A6" },
-    { name: "YOLO / CBAM", color: "#EF4444" },
-    { name: "scikit-learn", color: "#F97316" },
-    { name: "Three.js", color: "#8B5CF6" },
-    { name: "Java / Swing", color: "#EA580C" },
-    { name: "C / C++", color: "#2563EB" },
+    { name: "TensorFlow", color: "#EA580C" },
+    { name: "OpenCV", color: "#0D9488" },
+    { name: "YOLO / CBAM", color: "#DC2626" },
+    { name: "scikit-learn", color: "#EA580C" },
+    { name: "Three.js", color: "#7C3AED" },
+    { name: "Java / Swing", color: "#C2410C" },
+    { name: "C / C++", color: "#1D4ED8" },
     { name: "Prisma ORM", color: "#0F766E" },
-    { name: "AWS Cloud", color: "#F59E0B" },
-    { name: "Stripe API", color: "#635BFF" },
-    { name: "SSLCommerz", color: "#16A34A" },
-    { name: "GitHub Actions", color: "#2088FF" },
+    { name: "AWS Cloud", color: "#D97706" },
+    { name: "Stripe API", color: "#4F46E5" },
+    { name: "SSLCommerz", color: "#15803D" },
+    { name: "GitHub Actions", color: "#2563EB" },
   ];
 
   function buildTrack(items, y) {
     const gap = 14;
     let cursor = 0;
     const placed = items.map((item) => {
-      const w = Math.max(114, Math.round(item.name.length * 8.4 + 46));
+      const w = Math.max(122, Math.round(item.name.length * 9.0 + 50));
       const obj = { ...item, x: cursor, w };
       cursor += w + gap;
       return obj;
@@ -840,13 +833,13 @@ function buildTechOrbitSvg(t) {
         .map(
           (p, i) => `
       <g transform="translate(${p.x + offsetX}, ${y})">
-        <rect width="${p.w}" height="42" rx="21" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="8.5" fill="${p.color}" opacity="0.22">
-          <animate attributeName="r" values="6;10.5;6" dur="${(2.2 + (i % 4) * 0.45).toFixed(2)}s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="${(2.2 + (i % 4) * 0.45).toFixed(2)}s" repeatCount="indefinite"/>
+        <rect width="${p.w}" height="46" rx="23" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.3"/>
+        <circle cx="22" cy="23" r="9.5" fill="${p.color}" opacity="${isLight ? "0.28" : "0.24"}">
+          <animate attributeName="r" values="6.5;11.5;6.5" dur="${(2.0 + (i % 4) * 0.4).toFixed(2)}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="${isLight ? "0.42;0.10;0.42" : "0.35;0.08;0.35"}" dur="${(2.0 + (i % 4) * 0.4).toFixed(2)}s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="20" cy="21" r="4.8" fill="${p.color}"/>
-        <text x="36" y="25.5" font-family="${MONO}" font-size="13" font-weight="700" fill="${t.fg}">${esc(p.name)}</text>
+        <circle cx="22" cy="23" r="5.2" fill="${p.color}"/>
+        <text x="39" y="28" font-family="${MONO}" font-size="14" font-weight="700" fill="${t.fg}">${esc(p.name)}</text>
       </g>`
         )
         .join("");
@@ -854,19 +847,19 @@ function buildTechOrbitSvg(t) {
     return { totalW, svg: renderSet(0) + renderSet(totalW) };
   }
 
-  const tr1 = buildTrack(row1, 74);
-  const tr2 = buildTrack(row2, 134);
+  const tr1 = buildTrack(row1, 76);
+  const tr2 = buildTrack(row2, 140);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="226" viewBox="0 0 1000 226" fill="none">
   <defs>
-    <linearGradient id="mBg" x1="0" y1="0" x2="1200" y2="214" gradientUnits="userSpaceOnUse">
+    <linearGradient id="mBg" x1="0" y1="0" x2="1000" y2="226" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
       <stop offset="50%" stop-color="${t.bg1}"/>
       <stop offset="100%" stop-color="${t.bg0}"/>
     </linearGradient>
     <linearGradient id="mSweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${t.accent}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${t.accent}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="${t.accent}" stop-opacity="1"/>
       <stop offset="100%" stop-color="${t.accent2}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
@@ -878,63 +871,48 @@ function buildTechOrbitSvg(t) {
       <stop offset="100%" stop-color="${t.bg0}" stop-opacity="1"/>
     </linearGradient>
     <clipPath id="mClip">
-      <rect x="1" y="1" width="1198" height="212" rx="18"/>
+      <rect x="1" y="1" width="998" height="224" rx="18"/>
     </clipPath>
   </defs>
 
   <style>
-    .track-fwd { animation: scrollFwd 22s linear infinite; }
-    @keyframes scrollFwd {
-      from { transform: translateX(0px); }
-      to   { transform: translateX(-${tr1.totalW}px); }
-    }
-    .track-rev { animation: scrollRev 25s linear infinite; }
-    @keyframes scrollRev {
-      from { transform: translateX(-${tr2.totalW}px); }
-      to   { transform: translateX(0px); }
-    }
+    .track-fwd { animation: scrollFwd 20s linear infinite; }
+    @keyframes scrollFwd { from { transform: translateX(0px); } to { transform: translateX(-${tr1.totalW}px); } }
+    .track-rev { animation: scrollRev 23s linear infinite; }
+    @keyframes scrollRev { from { transform: translateX(-${tr2.totalW}px); } to { transform: translateX(0px); } }
   </style>
 
   <g clip-path="url(#mClip)">
-    <rect width="1200" height="214" fill="url(#mBg)"/>
+    <rect width="1000" height="226" fill="url(#mBg)"/>
 
-    <!-- Header Label -->
-    <circle cx="34" cy="34" r="4.5" fill="${t.accent}">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    <circle cx="30" cy="34" r="5" fill="${t.accent}">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
     </circle>
-    <text x="48" y="38.5" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.8" fill="${t.fgSoft}">ENGINEERING ARSENAL  //  PRODUCTION STACK &amp; AI TOOLKIT</text>
-    <text x="1166" y="38.5" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="1" fill="${t.accent2}">24 CORE TECHNOLOGIES</text>
-    <line x1="28" y1="54" x2="1172" y2="54" stroke="${t.border}" stroke-width="1"/>
-    <rect x="-180" y="53" width="200" height="2" fill="url(#mSweep)">
-      <animate attributeName="x" values="-200;1220" dur="3.6s" repeatCount="indefinite"/>
+    <text x="45" y="39" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="1.4" fill="${t.fg}">ENGINEERING ARSENAL // PRODUCTION STACK</text>
+    <text x="970" y="39" text-anchor="end" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${t.accent2Soft}">24 TECHNOLOGIES</text>
+    <line x1="24" y1="56" x2="976" y2="56" stroke="${t.border}" stroke-width="1.2"/>
+    <rect x="-200" y="54.5" width="220" height="3" fill="url(#mSweep)">
+      <animate attributeName="x" values="-220;1040" dur="3.2s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Track 1 (Leftward fluid glide) -->
-    <g class="track-fwd">
-      ${tr1.svg}
-    </g>
+    <g class="track-fwd">${tr1.svg}</g>
+    <g class="track-rev">${tr2.svg}</g>
 
-    <!-- Track 2 (Rightward fluid glide) -->
-    <g class="track-rev">
-      ${tr2.svg}
-    </g>
-
-    <!-- Smooth Edge Vignette Masks -->
-    <rect x="0" y="56" width="110" height="156" fill="url(#fadeLeft)"/>
-    <rect x="1090" y="56" width="110" height="156" fill="url(#fadeRight)"/>
+    <rect x="0" y="58" width="84" height="166" fill="url(#fadeLeft)"/>
+    <rect x="916" y="58" width="84" height="166" fill="url(#fadeRight)"/>
   </g>
-  <rect x="1" y="1" width="1198" height="212" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="224" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   4. FLAGSHIP ARCHITECTURE SHOWCASE — PARKFINITY · KHAIKHAI · FIRE DETECTION AI
+   4. FLAGSHIP SHOWCASE (1000 x 336) — LARGE READABLE CARDS + COLORED SHIMMER
    ============================================================================ */
 function buildProjectsShowcaseSvg(t) {
-  const isDark = t.mode === "dark";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="296" viewBox="0 0 1200 296" fill="none">
+  const isLight = t.mode === "light";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="336" viewBox="0 0 1000 336" fill="none">
   <defs>
-    <linearGradient id="pBg" x1="0" y1="0" x2="1200" y2="296" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pBg" x1="0" y1="0" x2="1000" y2="336" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
       <stop offset="100%" stop-color="${t.bg1}"/>
     </linearGradient>
@@ -944,464 +922,472 @@ function buildProjectsShowcaseSvg(t) {
     </linearGradient>
     <linearGradient id="beam2" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${t.accent2}"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
     <linearGradient id="beam3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="0%" stop-color="#dc2626"/>
       <stop offset="50%" stop-color="${t.accent}"/>
       <stop offset="100%" stop-color="${t.accent3}"/>
     </linearGradient>
-    <linearGradient id="cardGlint" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="${isDark ? "0.10" : "0.42"}"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <!-- Tinted shimmer beams so light mode shimmer is vividly visible! -->
+    <linearGradient id="glint1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.cardGlintColor}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.cardGlintColor}" stop-opacity="${t.cardGlintOp}"/>
+      <stop offset="100%" stop-color="${t.cardGlintColor}" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="glint2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${isLight ? "#0d9488" : "#ffffff"}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${isLight ? "#0d9488" : "#ffffff"}" stop-opacity="${t.cardGlintOp}"/>
+      <stop offset="100%" stop-color="${isLight ? "#0d9488" : "#ffffff"}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glint3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${isLight ? "#dc2626" : "#ffffff"}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${isLight ? "#dc2626" : "#ffffff"}" stop-opacity="${t.cardGlintOp}"/>
+      <stop offset="100%" stop-color="${isLight ? "#dc2626" : "#ffffff"}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="${t.cardShadow}"/>
+    </filter>
     <clipPath id="pClip">
-      <rect x="1" y="1" width="1198" height="294" rx="18"/>
+      <rect x="1" y="1" width="998" height="334" rx="18"/>
     </clipPath>
     <clipPath id="cardClip">
-      <rect width="368" height="214" rx="16"/>
+      <rect width="306" height="248" rx="16"/>
     </clipPath>
   </defs>
 
   <style>
-    .card-float-1 { animation: cFloat 4.2s ease-in-out infinite 0s; }
-    .card-float-2 { animation: cFloat 4.2s ease-in-out infinite 1.2s; }
-    .card-float-3 { animation: cFloat 4.2s ease-in-out infinite 2.4s; }
-    @keyframes cFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .route-dash { stroke-dasharray: 5 5; animation: routeFlow 1.6s linear infinite; }
-    @keyframes routeFlow { to { stroke-dashoffset: -20; } }
+    .card-float-1 { animation: cFloat 4.0s ease-in-out infinite 0s; }
+    .card-float-2 { animation: cFloat 4.0s ease-in-out infinite 1.2s; }
+    .card-float-3 { animation: cFloat 4.0s ease-in-out infinite 2.4s; }
+    @keyframes cFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .route-dash { stroke-dasharray: 6 5; animation: routeFlow 1.4s linear infinite; }
+    @keyframes routeFlow { to { stroke-dashoffset: -22; } }
   </style>
 
   <g clip-path="url(#pClip)">
-    <rect width="1200" height="296" fill="url(#pBg)"/>
+    <rect width="1000" height="336" fill="url(#pBg)"/>
 
-    <!-- Header -->
-    <circle cx="34" cy="32" r="4.5" fill="${t.accent2}">
-      <animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/>
+    <circle cx="30" cy="34" r="5" fill="${t.accent2}">
+      <animate attributeName="r" values="3.8;6;3.8" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="48" y="36.5" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.8" fill="${t.fgSoft}">FLAGSHIP ARCHITECTURES  //  SHIPPED END-TO-END</text>
-    <text x="1166" y="36.5" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="1" fill="${t.muted}">FULL CATALOG &amp; REPO LINKS BELOW ↓</text>
+    <text x="45" y="39" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="1.4" fill="${t.fg}">FLAGSHIP ARCHITECTURES // SHIPPED END-TO-END</text>
+    <text x="974" y="39" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" fill="${t.muted}">FULL CATALOG BELOW ↓</text>
 
     <!-- CARD 1: ParkFinity -->
-    <g transform="translate(28, 58)">
-      <g class="card-float-1">
+    <g transform="translate(24, 62)">
+      <g class="card-float-1" ${isLight ? 'filter="url(#cShadow)"' : ""}>
         <g clip-path="url(#cardClip)">
-          <rect width="368" height="214" rx="16" fill="${t.bgCard}"/>
-          <rect x="-120" y="-20" width="90" height="254" transform="skewX(-20)" fill="url(#cardGlint)">
-            <animate attributeName="x" values="-160;500" dur="5.5s" begin="0s" repeatCount="indefinite"/>
+          <rect width="306" height="248" rx="16" fill="${t.bgCard}"/>
+          <rect x="-120" y="-20" width="96" height="288" transform="skewX(-20)" fill="url(#glint1)">
+            <animate attributeName="x" values="-150;430" dur="4.6s" begin="0s" repeatCount="indefinite"/>
           </rect>
-          <rect x="0" y="0" width="368" height="4" fill="url(#beam1)"/>
+          <rect x="0" y="0" width="306" height="5" fill="url(#beam1)"/>
         </g>
-        <rect width="368" height="214" rx="16" stroke="${t.borderStrong}" stroke-width="1.1" fill="none"/>
+        <rect width="306" height="248" rx="16" stroke="${t.borderStrong}" stroke-width="1.3" fill="none"/>
 
         <!-- Animated Radar Map Pin -->
-        <g transform="translate(316, 48)">
-          <circle cx="0" cy="0" r="24" fill="${t.accent}" fill-opacity="${isDark ? "0.14" : "0.1"}"/>
-          <circle cx="0" cy="0" r="10" stroke="${t.accent}" stroke-width="1.4" fill="none">
-            <animate attributeName="r" values="8;26" dur="2.1s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.95;0" dur="2.1s" repeatCount="indefinite"/>
+        <g transform="translate(262, 50)">
+          <circle cx="0" cy="0" r="24" fill="${t.accent}" fill-opacity="${isLight ? "0.16" : "0.18"}"/>
+          <circle cx="0" cy="0" r="10" stroke="${t.accent}" stroke-width="${isLight ? "2.2" : "1.5"}" fill="none">
+            <animate attributeName="r" values="8;26" dur="2.0s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0" dur="2.0s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="0" cy="0" r="10" stroke="${t.accent3}" stroke-width="1.1" fill="none">
-            <animate attributeName="r" values="8;26" dur="2.1s" begin="1.05s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.8;0" dur="2.1s" begin="1.05s" repeatCount="indefinite"/>
+          <circle cx="0" cy="0" r="10" stroke="${t.accent3}" stroke-width="${isLight ? "1.8" : "1.2"}" fill="none">
+            <animate attributeName="r" values="8;26" dur="2.0s" begin="1.0s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.9;0" dur="2.0s" begin="1.0s" repeatCount="indefinite"/>
           </circle>
           <path d="M0 -11 C-6 -11 -10 -6.5 -10 -1 C-10 6 0 13 0 13 C0 13 10 6 10 -1 C10 -6.5 6 -11 0 -11 Z" fill="${t.accent}"/>
-          <circle cx="0" cy="-1.5" r="3.5" fill="${t.bgCard}"/>
+          <circle cx="0" cy="-1.5" r="3.5" fill="#ffffff"/>
         </g>
 
-        <rect x="22" y="22" width="154" height="22" rx="11" fill="${t.bgPill}"/>
-        <circle cx="33" cy="33" r="3" fill="${t.accent}">
-          <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+        <rect x="18" y="22" width="166" height="26" rx="13" fill="${t.bgPill}"/>
+        <circle cx="31" cy="35" r="3.5" fill="${t.accent}">
+          <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
         </circle>
-        <text x="42" y="36.5" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.accent}">FLAGSHIP · FULL-STACK</text>
+        <text x="41" y="39.5" font-family="${MONO}" font-size="11" font-weight="800" fill="${t.accent}">FLAGSHIP · FULL-STACK</text>
 
-        <text x="22" y="76" font-family="${SANS}" font-size="24" font-weight="800" fill="${t.fg}">ParkFinity</text>
-        <text x="22" y="99" font-family="${SANS}" font-size="13" font-weight="600" fill="${t.fgSoft}">Two-Sided Smart Parking Marketplace</text>
+        <text x="18" y="84" font-family="${SANS}" font-size="24" font-weight="800" fill="${t.fg}">ParkFinity</text>
+        <text x="18" y="109" font-family="${SANS}" font-size="13.5" font-weight="700" fill="${t.fgSoft}">Smart Parking Marketplace</text>
 
-        <text x="22" y="126" font-family="${SANS}" font-size="12" fill="${t.muted}">Real-time Google Maps discovery, QR check-in/out,</text>
-        <text x="22" y="144" font-family="${SANS}" font-size="12" fill="${t.muted}">SSLCommerz / bKash / Nagad &amp; owner analytics.</text>
+        <text x="18" y="138" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">Google Maps discovery, QR check-in/out,</text>
+        <text x="18" y="158" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">SSLCommerz / bKash / Nagad &amp; analytics.</text>
 
-        <g transform="translate(22, 168)" font-family="${MONO}" font-size="10.5" font-weight="700">
-          <rect width="68" height="24" rx="6" fill="${t.bgPill}"/><text x="34" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Flutter</text>
-          <rect x="76" width="68" height="24" rx="6" fill="${t.bgPill}"/><text x="110" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Node.js</text>
-          <rect x="152" width="84" height="24" rx="6" fill="${t.bgPill}"/><text x="194" y="15.5" text-anchor="middle" fill="${t.fgSoft}">PostgreSQL</text>
-          <rect x="244" width="52" height="24" rx="6" fill="${t.bgPill}"/><text x="270" y="15.5" text-anchor="middle" fill="${t.fgSoft}">AWS</text>
+        <g transform="translate(18, 194)" font-family="${MONO}" font-size="12" font-weight="700">
+          <rect width="78" height="30" rx="8" fill="${t.bgPill}"/><text x="39" y="19.5" text-anchor="middle" fill="${t.fg}">Flutter</text>
+          <rect x="86" width="78" height="30" rx="8" fill="${t.bgPill}"/><text x="125" y="19.5" text-anchor="middle" fill="${t.fg}">Node.js</text>
+          <rect x="172" width="98" height="30" rx="8" fill="${t.bgPill}"/><text x="221" y="19.5" text-anchor="middle" fill="${t.fg}">PostgreSQL</text>
         </g>
       </g>
     </g>
 
-    <!-- CARD 2: KhaiKhai & ExchangeBD Mobile Suites -->
-    <g transform="translate(416, 58)">
-      <g class="card-float-2">
+    <!-- CARD 2: KhaiKhai & ExchangeBD -->
+    <g transform="translate(347, 62)">
+      <g class="card-float-2" ${isLight ? 'filter="url(#cShadow)"' : ""}>
         <g clip-path="url(#cardClip)">
-          <rect width="368" height="214" rx="16" fill="${t.bgCard}"/>
-          <rect x="-120" y="-20" width="90" height="254" transform="skewX(-20)" fill="url(#cardGlint)">
-            <animate attributeName="x" values="-160;500" dur="5.5s" begin="1.8s" repeatCount="indefinite"/>
+          <rect width="306" height="248" rx="16" fill="${t.bgCard}"/>
+          <rect x="-120" y="-20" width="96" height="288" transform="skewX(-20)" fill="url(#glint2)">
+            <animate attributeName="x" values="-150;430" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
           </rect>
-          <rect x="0" y="0" width="368" height="4" fill="url(#beam2)"/>
+          <rect x="0" y="0" width="306" height="5" fill="url(#beam2)"/>
         </g>
-        <rect width="368" height="214" rx="16" stroke="${t.borderStrong}" stroke-width="1.1" fill="none"/>
+        <rect width="306" height="248" rx="16" stroke="${t.borderStrong}" stroke-width="1.3" fill="none"/>
 
-        <!-- Animated Real-Time Delivery & Sync Route Icon -->
-        <g transform="translate(316, 48)">
-          <circle cx="0" cy="0" r="24" fill="${t.accent2}" fill-opacity="${isDark ? "0.14" : "0.1"}"/>
-          <path class="route-dash" d="M -14 10 Q -4 -14 14 -6" stroke="${t.accent2}" stroke-width="2" fill="none"/>
-          <circle cx="-14" cy="10" r="3.5" fill="${t.accent2}"/>
-          <circle cx="14" cy="-6" r="3.5" fill="${t.accent3}"/>
-          <circle r="3.2" fill="#38bdf8">
-            <animateMotion dur="2.2s" repeatCount="indefinite" path="M -14 10 Q -4 -14 14 -6"/>
+        <!-- Animated Real-Time Delivery Route -->
+        <g transform="translate(262, 50)">
+          <circle cx="0" cy="0" r="24" fill="${t.accent2}" fill-opacity="${isLight ? "0.16" : "0.18"}"/>
+          <path class="route-dash" d="M -14 10 Q -4 -14 14 -6" stroke="${t.accent2}" stroke-width="2.4" fill="none"/>
+          <circle cx="-14" cy="10" r="4" fill="${t.accent2}"/>
+          <circle cx="14" cy="-6" r="4" fill="${t.accent}"/>
+          <circle r="4" fill="#0284c7">
+            <animateMotion dur="2.0s" repeatCount="indefinite" path="M -14 10 Q -4 -14 14 -6"/>
           </circle>
-          <circle cx="14" cy="-6" r="4" stroke="${t.accent3}" stroke-width="1.1" fill="none">
-            <animate attributeName="r" values="3.5;11" dur="1.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite"/>
+          <circle cx="14" cy="-6" r="4" stroke="${t.accent}" stroke-width="1.8" fill="none">
+            <animate attributeName="r" values="4;14" dur="1.7s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0" dur="1.7s" repeatCount="indefinite"/>
           </circle>
         </g>
 
-        <rect x="22" y="22" width="166" height="22" rx="11" fill="${t.bgPill}"/>
-        <circle cx="33" cy="33" r="3" fill="${t.accent2}">
-          <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="0.5s" repeatCount="indefinite"/>
+        <rect x="18" y="22" width="164" height="26" rx="13" fill="${t.bgPill}"/>
+        <circle cx="31" cy="35" r="3.5" fill="${t.accent2}">
+          <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" begin="0.4s" repeatCount="indefinite"/>
         </circle>
-        <text x="42" y="36.5" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.accent2}">MOBILE · REAL-TIME</text>
+        <text x="41" y="39.5" font-family="${MONO}" font-size="11" font-weight="800" fill="${t.accent2Soft}">MOBILE · REAL-TIME</text>
 
-        <text x="22" y="75" font-family="${SANS}" font-size="21" font-weight="800" fill="${t.fg}">KhaiKhai &amp; ExchangeBD</text>
-        <text x="22" y="99" font-family="${SANS}" font-size="13" font-weight="600" fill="${t.fgSoft}">Delivery &amp; Circular-Economy Ecosystems</text>
+        <text x="18" y="84" font-family="${SANS}" font-size="24" font-weight="800" fill="${t.fg}">KhaiKhai Suite</text>
+        <text x="18" y="109" font-family="${SANS}" font-size="13.5" font-weight="700" fill="${t.fgSoft}">Delivery &amp; ExchangeBD Apps</text>
 
-        <text x="22" y="126" font-family="${SANS}" font-size="12" fill="${t.muted}">Customer + admin dashboards, Stripe / SSLCommerz,</text>
-        <text x="22" y="144" font-family="${SANS}" font-size="12" fill="${t.muted}">live chat, FCM push &amp; biometric authentication.</text>
+        <text x="18" y="138" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">Customer + admin dashboards, Stripe,</text>
+        <text x="18" y="158" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">live chat, FCM push &amp; biometric auth.</text>
 
-        <g transform="translate(22, 168)" font-family="${MONO}" font-size="10.5" font-weight="700">
-          <rect width="68" height="24" rx="6" fill="${t.bgPill}"/><text x="34" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Flutter</text>
-          <rect x="76" width="76" height="24" rx="6" fill="${t.bgPill}"/><text x="114" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Riverpod</text>
-          <rect x="160" width="74" height="24" rx="6" fill="${t.bgPill}"/><text x="197" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Firebase</text>
-          <rect x="242" width="66" height="24" rx="6" fill="${t.bgPill}"/><text x="275" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Stripe</text>
+        <g transform="translate(18, 194)" font-family="${MONO}" font-size="12" font-weight="700">
+          <rect width="84" height="30" rx="8" fill="${t.bgPill}"/><text x="42" y="19.5" text-anchor="middle" fill="${t.fg}">Riverpod</text>
+          <rect x="92" width="84" height="30" rx="8" fill="${t.bgPill}"/><text x="134" y="19.5" text-anchor="middle" fill="${t.fg}">Firebase</text>
+          <rect x="184" width="84" height="30" rx="8" fill="${t.bgPill}"/><text x="226" y="19.5" text-anchor="middle" fill="${t.fg}">Stripe</text>
         </g>
       </g>
     </g>
 
-    <!-- CARD 3: Fire Detection AI (Computer Vision) -->
-    <g transform="translate(804, 58)">
-      <g class="card-float-3">
+    <!-- CARD 3: Fire Detection AI -->
+    <g transform="translate(670, 62)">
+      <g class="card-float-3" ${isLight ? 'filter="url(#cShadow)"' : ""}>
         <g clip-path="url(#cardClip)">
-          <rect width="368" height="214" rx="16" fill="${t.bgCard}"/>
-          <rect x="-120" y="-20" width="90" height="254" transform="skewX(-20)" fill="url(#cardGlint)">
-            <animate attributeName="x" values="-160;500" dur="5.5s" begin="3.6s" repeatCount="indefinite"/>
+          <rect width="306" height="248" rx="16" fill="${t.bgCard}"/>
+          <rect x="-120" y="-20" width="96" height="288" transform="skewX(-20)" fill="url(#glint3)">
+            <animate attributeName="x" values="-150;430" dur="4.6s" begin="3.0s" repeatCount="indefinite"/>
           </rect>
-          <rect x="0" y="0" width="368" height="4" fill="url(#beam3)"/>
+          <rect x="0" y="0" width="306" height="5" fill="url(#beam3)"/>
         </g>
-        <rect width="368" height="214" rx="16" stroke="${t.borderStrong}" stroke-width="1.1" fill="none"/>
+        <rect width="306" height="248" rx="16" stroke="${t.borderStrong}" stroke-width="1.3" fill="none"/>
 
-        <!-- Animated Computer Vision Bounding-Box Reticle & Flame Core -->
-        <g transform="translate(316, 48)">
-          <circle cx="0" cy="0" r="24" fill="#ef4444" fill-opacity="${isDark ? "0.14" : "0.1"}"/>
-          <!-- CV Corner Brackets breathing lock-on -->
-          <g stroke="${t.accent}" stroke-width="1.8" fill="none">
+        <!-- Animated CV Targeting Reticle -->
+        <g transform="translate(262, 50)">
+          <circle cx="0" cy="0" r="24" fill="#dc2626" fill-opacity="${isLight ? "0.14" : "0.18"}"/>
+          <g stroke="${t.accent}" stroke-width="2.2" fill="none">
             <path d="M-13 -7 L-13 -13 L-7 -13"/>
             <path d="M7 -13 L13 -13 L13 -7"/>
             <path d="M-13 7 L-13 13 L-7 13"/>
             <path d="M7 13 L13 13 L13 7"/>
-            <animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="2s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="scale" values="0.96;1.14;0.96" dur="1.8s" repeatCount="indefinite"/>
           </g>
-          <!-- Animated scanning laser inside reticle -->
-          <line x1="-11" y1="-8" x2="11" y2="-8" stroke="#ef4444" stroke-width="1.3" opacity="0.9">
-            <animate attributeName="y1" values="-9;9;-9" dur="2.2s" repeatCount="indefinite"/>
-            <animate attributeName="y2" values="-9;9;-9" dur="2.2s" repeatCount="indefinite"/>
+          <line x1="-12" y1="-8" x2="12" y2="-8" stroke="#dc2626" stroke-width="2">
+            <animate attributeName="y1" values="-10;10;-10" dur="1.9s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="-10;10;-10" dur="1.9s" repeatCount="indefinite"/>
           </line>
-          <circle cx="0" cy="1" r="4.5" fill="${t.accent3}">
-            <animate attributeName="r" values="3.5;5.5;3.5" dur="1.4s" repeatCount="indefinite"/>
+          <circle cx="0" cy="1" r="5" fill="${t.accent3}">
+            <animate attributeName="r" values="3.5;6;3.5" dur="1.3s" repeatCount="indefinite"/>
           </circle>
         </g>
 
-        <rect x="22" y="22" width="166" height="22" rx="11" fill="${t.bgPill}"/>
-        <circle cx="33" cy="33" r="3" fill="#ef4444">
-          <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+        <rect x="18" y="22" width="176" height="26" rx="13" fill="${t.bgPill}"/>
+        <circle cx="31" cy="35" r="3.5" fill="#dc2626">
+          <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
         </circle>
-        <text x="42" y="36.5" font-family="${MONO}" font-size="10" font-weight="700" fill="${t.accentSoft}">COMPUTER VISION · AI</text>
+        <text x="41" y="39.5" font-family="${MONO}" font-size="11" font-weight="800" fill="${isLight ? "#dc2626" : t.accentSoft}">COMPUTER VISION · AI</text>
 
-        <text x="22" y="76" font-family="${SANS}" font-size="24" font-weight="800" fill="${t.fg}">Fire Detection AI</text>
-        <text x="22" y="99" font-family="${SANS}" font-size="13" font-weight="600" fill="${t.fgSoft}">Real-Time CV Surveillance &amp; ML Pipelines</text>
+        <text x="18" y="84" font-family="${SANS}" font-size="24" font-weight="800" fill="${t.fg}">Fire Detection AI</text>
+        <text x="18" y="109" font-family="${SANS}" font-size="13.5" font-weight="700" fill="${t.fgSoft}">Real-Time CV &amp; ML Pipelines</text>
 
-        <text x="22" y="126" font-family="${SANS}" font-size="12" fill="${t.muted}">HSV contour segmentation, alert bounding boxes,</text>
-        <text x="22" y="144" font-family="${SANS}" font-size="12" fill="${t.muted}">cooldown auto-snapshot + scikit-learn ML studies.</text>
+        <text x="18" y="138" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">HSV contour segmentation, alert boxes,</text>
+        <text x="18" y="158" font-family="${SANS}" font-size="13" font-weight="500" fill="${t.muted}">auto-snapshot + scikit-learn ML study.</text>
 
-        <g transform="translate(22, 168)" font-family="${MONO}" font-size="10.5" font-weight="700">
-          <rect width="64" height="24" rx="6" fill="${t.bgPill}"/><text x="32" y="15.5" text-anchor="middle" fill="${t.fgSoft}">Python</text>
-          <rect x="72" width="66" height="24" rx="6" fill="${t.bgPill}"/><text x="105" y="15.5" text-anchor="middle" fill="${t.fgSoft}">OpenCV</text>
-          <rect x="146" width="58" height="24" rx="6" fill="${t.bgPill}"/><text x="175" y="15.5" text-anchor="middle" fill="${t.fgSoft}">YOLO</text>
-          <rect x="212" width="94" height="24" rx="6" fill="${t.bgPill}"/><text x="259" y="15.5" text-anchor="middle" fill="${t.fgSoft}">TensorFlow</text>
+        <g transform="translate(18, 194)" font-family="${MONO}" font-size="12" font-weight="700">
+          <rect width="76" height="30" rx="8" fill="${t.bgPill}"/><text x="38" y="19.5" text-anchor="middle" fill="${t.fg}">Python</text>
+          <rect x="84" width="76" height="30" rx="8" fill="${t.bgPill}"/><text x="122" y="19.5" text-anchor="middle" fill="${t.fg}">OpenCV</text>
+          <rect x="168" width="102" height="30" rx="8" fill="${t.bgPill}"/><text x="219" y="19.5" text-anchor="middle" fill="${t.fg}">TensorFlow</text>
         </g>
       </g>
     </g>
   </g>
-  <rect x="1" y="1" width="1198" height="294" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="334" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   5. NEW! ANIMATED HONORS & TROPHY PODIUM BANNER
+   5. COMPETITIVE PODIUM HONORS (1000 x 204) — CRISP LARGE TEXT + TINTED GLINT
    ============================================================================ */
 function buildHonorsSvg(t) {
-  const isDark = t.mode === "dark";
+  const isLight = t.mode === "light";
   const medals = [
     {
       rank: "1ST · CHAMPION",
       title: "AUST Rover Challenge",
       sub: "ARC 2.0 · National Robotics (2025)",
-      col: t.accent3,
-      badge: "🥇",
-      x: 28,
+      col: isLight ? "#d97706" : t.accent3,
+      x: 24,
       delay: "0s",
     },
     {
       rank: "2ND · RUNNER-UP",
       title: "IUT Automech 2025",
-      sub: "International Robotics Hackathon",
-      col: t.silver,
-      badge: "🥈",
-      x: 416,
-      delay: "1.4s",
+      sub: "Int'l Robotics Hackathon",
+      col: isLight ? "#334155" : t.silver,
+      x: 347,
+      delay: "1.3s",
     },
     {
       rank: "3RD · BRONZE MEDAL",
       title: "ISIF / IYSA 2025",
       sub: "Int'l Science & Innovation Fair",
-      col: t.bronze,
-      badge: "🥉",
-      x: 804,
-      delay: "2.8s",
+      col: isLight ? "#c2410c" : t.bronze,
+      x: 670,
+      delay: "2.6s",
     },
   ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="178" viewBox="0 0 1200 178" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="204" viewBox="0 0 1000 204" fill="none">
   <defs>
-    <linearGradient id="hBg" x1="0" y1="0" x2="1200" y2="178" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hBg" x1="0" y1="0" x2="1000" y2="204" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
       <stop offset="50%" stop-color="${t.bg1}"/>
       <stop offset="100%" stop-color="${t.bg0}"/>
     </linearGradient>
     <linearGradient id="hGlint" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="${isDark ? "0.14" : "0.45"}"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${isLight ? "#d97706" : "#ffffff"}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${isLight ? "#d97706" : "#ffffff"}" stop-opacity="${isLight ? "0.22" : "0.18"}"/>
+      <stop offset="100%" stop-color="${isLight ? "#d97706" : "#ffffff"}" stop-opacity="0"/>
     </linearGradient>
+    <filter id="hSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="${t.cardShadow}"/>
+    </filter>
     <clipPath id="hClip">
-      <rect x="1" y="1" width="1198" height="176" rx="18"/>
+      <rect x="1" y="1" width="998" height="202" rx="18"/>
     </clipPath>
     <clipPath id="mCardClip">
-      <rect width="368" height="108" rx="14"/>
+      <rect width="306" height="124" rx="14"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#hClip)">
-    <rect width="1200" height="178" fill="url(#hBg)"/>
+    <rect width="1000" height="204" fill="url(#hBg)"/>
 
-    <circle cx="34" cy="28" r="4.2" fill="${t.accent3}">
-      <animate attributeName="r" values="3.5;5.5;3.5" dur="2.2s" repeatCount="indefinite"/>
+    <circle cx="30" cy="32" r="5" fill="${t.accent3}">
+      <animate attributeName="r" values="3.8;6;3.8" dur="2.0s" repeatCount="indefinite"/>
     </circle>
-    <text x="48" y="32.5" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="${t.fgSoft}">COMPETITIVE PODIUM  //  NATIONAL &amp; INTERNATIONAL HONORS</text>
-    <text x="1166" y="32.5" text-anchor="end" font-family="${MONO}" font-size="11" font-weight="700" fill="${t.accent3}">6 RECOGNITIONS · 2025</text>
+    <text x="45" y="37" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="1.3" fill="${t.fg}">COMPETITIVE PODIUM // NATIONAL &amp; INT&apos;L HONORS</text>
+    <text x="974" y="37" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="800" fill="${t.accent3}">6 AWARDS · 2025</text>
 
     ${medals
       .map(
         (m, i) => `
-    <g transform="translate(${m.x}, 48)">
+    <g transform="translate(${m.x}, 56)" ${isLight ? 'filter="url(#hSh)"' : ""}>
       <g clip-path="url(#mCardClip)">
-        <rect width="368" height="108" rx="14" fill="${t.bgCard}"/>
-        <rect x="-100" y="-10" width="76" height="130" transform="skewX(-22)" fill="url(#hGlint)">
-          <animate attributeName="x" values="-120;480" dur="4.6s" begin="${m.delay}" repeatCount="indefinite"/>
+        <rect width="306" height="124" rx="14" fill="${t.bgCard}"/>
+        <rect x="-100" y="-10" width="84" height="148" transform="skewX(-22)" fill="url(#hGlint)">
+          <animate attributeName="x" values="-120;420" dur="4.2s" begin="${m.delay}" repeatCount="indefinite"/>
         </rect>
-        <rect x="0" y="0" width="4" height="108" fill="${m.col}"/>
+        <rect x="0" y="0" width="5" height="124" fill="${m.col}"/>
       </g>
-      <rect width="368" height="108" rx="14" stroke="${t.borderStrong}" stroke-width="1.1" fill="none"/>
+      <rect width="306" height="124" rx="14" stroke="${t.borderStrong}" stroke-width="1.3" fill="none"/>
 
-      <!-- Rotating Award Halo -->
-      <g transform="translate(50, 54)">
-        <circle cx="0" cy="0" r="28" fill="${m.col}" fill-opacity="${isDark ? "0.14" : "0.12"}"/>
-        <circle cx="0" cy="0" r="24" stroke="${m.col}" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
-          <animateTransform attributeName="transform" type="rotate" from="${i % 2 === 0 ? "0" : "360"} 0 0" to="${i % 2 === 0 ? "360" : "0"} 0 0" dur="14s" repeatCount="indefinite"/>
+      <!-- Rotating Star Halo -->
+      <g transform="translate(46, 62)">
+        <circle cx="0" cy="0" r="27" fill="${m.col}" fill-opacity="${isLight ? "0.16" : "0.16"}"/>
+        <circle cx="0" cy="0" r="23" stroke="${m.col}" stroke-width="2" stroke-dasharray="7 5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="${i % 2 === 0 ? "0" : "360"} 0 0" to="${i % 2 === 0 ? "360" : "0"} 0 0" dur="12s" repeatCount="indefinite"/>
         </circle>
-        <polygon points="0,-12 3.5,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.5,-4" fill="${m.col}">
-          <animateTransform attributeName="transform" type="scale" values="0.95;1.08;0.95" dur="2.6s" begin="${m.delay}" repeatCount="indefinite"/>
+        <polygon points="0,-12 3.6,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.6,-4" fill="${m.col}">
+          <animateTransform attributeName="transform" type="scale" values="0.92;1.12;0.92" dur="2.2s" begin="${m.delay}" repeatCount="indefinite"/>
         </polygon>
       </g>
 
-      <text x="94" y="34" font-family="${MONO}" font-size="10" font-weight="700" letter-spacing="1.1" fill="${m.col}">${esc(m.rank)}</text>
-      <text x="94" y="61" font-family="${SANS}" font-size="19" font-weight="800" fill="${t.fg}">${esc(m.title)}</text>
-      <text x="94" y="84" font-family="${SANS}" font-size="12" fill="${t.muted}">${esc(m.sub)}</text>
+      <text x="86" y="38" font-family="${MONO}" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="${m.col}">${esc(m.rank)}</text>
+      <text x="86" y="68" font-family="${SANS}" font-size="18.5" font-weight="800" fill="${t.fg}">${esc(m.title)}</text>
+      <text x="86" y="94" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${t.muted}">${esc(m.sub)}</text>
     </g>`
       )
       .join("")}
   </g>
-  <rect x="1" y="1" width="1198" height="176" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="202" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   6. SELF-HOSTED LIVE TELEMETRY & CODE DNA (Zero CGPA + Animated Bar Glints)
+   6. LIVE TELEMETRY & CODE DNA (1000 x 324) — LARGE METRICS + BRIGHT MOTION
    ============================================================================ */
 function buildTelemetrySvg(t, metrics) {
+  const isLight = t.mode === "light";
   const kpis = [
     { label: "PUBLIC REPOS", value: `${metrics.publicRepos}`, sub: `${metrics.originalRepos} original`, col: t.accent },
-    { label: "ENGINEERING STACK", value: "15+", sub: "core technologies", col: t.accent2 },
-    { label: "COMPETITIONS", value: "6", sub: "national & int'l", col: t.accent3 },
-    { label: "SHIPPED APPS", value: "9+", sub: "mobile · web · AI", col: t.accentSoft },
-    { label: "COMMUNITY", value: `${metrics.followers}`, sub: `followers · ${metrics.totalForks} forks`, col: "#38bdf8" },
-    { label: "ACTIVE SINCE", value: "2023", sub: "shipping weekly", col: "#a855f7" },
+    { label: "TECH STACK", value: "15+", sub: "core tools", col: t.accent2 },
+    { label: "AWARDS WON", value: "6", sub: "nat'l & int'l", col: t.accent3 },
+    { label: "SHIPPED APPS", value: "9+", sub: "mobile · web", col: isLight ? "#c2410c" : t.accentSoft },
+    { label: "COMMUNITY", value: `${metrics.followers}`, sub: `${metrics.totalForks} forks`, col: "#0284c7" },
+    { label: "ACTIVE SINCE", value: "2023", sub: "shipping", col: "#7c3aed" },
   ];
 
-  const barW = 504;
+  const barW = 426;
   let segX = 0;
   const segs = metrics.languages.map((lang) => {
-    const w = Math.max(12, Math.round((lang.pct / 100) * barW));
+    const w = Math.max(14, Math.round((lang.pct / 100) * barW));
     const out = { ...lang, x: segX, w };
     segX += w;
     return out;
   });
   if (segs.length > 0) {
-    segs[segs.length - 1].w = Math.max(12, barW - segs[segs.length - 1].x);
+    segs[segs.length - 1].w = Math.max(14, barW - segs[segs.length - 1].x);
   }
 
-  const ekgPath = `M 110 5 L 220 5 L 232 -6 L 244 12 L 256 -11 L 268 10 L 278 5 L 368 5 L 378 -4 L 388 10 L 398 5 L ${barW} 5`;
+  const ekgPath = `M 122 5 L 195 5 L 207 -8 L 219 14 L 231 -13 L 243 12 L 253 5 L 320 5 L 330 -5 L 340 11 L 350 5 L ${barW} 5`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="294" viewBox="0 0 1200 294" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" fill="none">
   <defs>
-    <linearGradient id="telBg" x1="0" y1="0" x2="1200" y2="294" gradientUnits="userSpaceOnUse">
+    <linearGradient id="telBg" x1="0" y1="0" x2="1000" y2="324" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
       <stop offset="100%" stop-color="${t.bg1}"/>
     </linearGradient>
     <linearGradient id="ekgGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.1"/>
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.2"/>
       <stop offset="50%" stop-color="${t.accent2}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="barGlint" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${t.barGlintColor}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.barGlintColor}" stop-opacity="${t.barGlintOp}"/>
+      <stop offset="100%" stop-color="${t.barGlintColor}" stop-opacity="0"/>
     </linearGradient>
+    <filter id="kSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="${t.cardShadow}"/>
+    </filter>
     <clipPath id="telClip">
-      <rect x="1" y="1" width="1198" height="292" rx="18"/>
+      <rect x="1" y="1" width="998" height="322" rx="18"/>
     </clipPath>
     <clipPath id="dnaBarClip">
-      <rect x="0" y="0" width="${barW}" height="12" rx="6"/>
+      <rect x="0" y="0" width="${barW}" height="14" rx="7"/>
     </clipPath>
   </defs>
 
   <style>
-    .ekg-line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ekgDraw 3.2s linear infinite; }
+    .ekg-line { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ekgDraw 3.0s linear infinite; }
     @keyframes ekgDraw {
-      0% { stroke-dashoffset: 280; opacity: 0.2; }
+      0% { stroke-dashoffset: 280; opacity: 0.3; }
       18% { opacity: 1; }
       85% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: -60; opacity: 0.2; }
+      100% { stroke-dashoffset: -60; opacity: 0.3; }
     }
-    .live-dot { animation: lPulse 1.5s ease-in-out infinite; }
+    .live-dot { animation: lPulse 1.4s ease-in-out infinite; }
     @keyframes lPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
   </style>
 
   <g clip-path="url(#telClip)">
-    <rect width="1200" height="294" fill="url(#telBg)"/>
+    <rect width="1000" height="324" fill="url(#telBg)"/>
 
-    <!-- Header -->
-    <circle class="live-dot" cx="34" cy="32" r="4.5" fill="#22c55e"/>
-    <text x="48" y="36.5" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.7" fill="${t.fgSoft}">GITHUB TELEMETRY &amp; CODE DNA  //  LIVE ENGINE</text>
-    <text x="1166" y="36.5" text-anchor="end" font-family="${MONO}" font-size="11" font-weight="700" fill="${t.accent}">${esc(metrics.updatedLabel)}</text>
-    <line x1="28" y1="52" x2="1172" y2="52" stroke="${t.border}" stroke-width="1"/>
+    <circle class="live-dot" cx="30" cy="34" r="5" fill="#16a34a"/>
+    <text x="45" y="39" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="1.4" fill="${t.fg}">GITHUB TELEMETRY &amp; CODE DNA // LIVE ENGINE</text>
+    <text x="974" y="39" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="800" fill="${t.accent}">${esc(metrics.updatedLabel)}</text>
+    <line x1="24" y1="54" x2="976" y2="54" stroke="${t.border}" stroke-width="1.2"/>
 
-    <!-- LEFT PANEL: 6 KPI Cards -->
-    <g transform="translate(28, 70)">
+    <!-- LEFT: 6 Large KPI Cards -->
+    <g transform="translate(24, 72)">
       ${kpis
         .map((k, idx) => {
           const colIdx = idx % 3;
           const rowIdx = Math.floor(idx / 3);
-          const x = colIdx * 194;
-          const y = rowIdx * 102;
+          const x = colIdx * 164;
+          const y = rowIdx * 114;
           return `
-      <g transform="translate(${x}, ${y})">
-        <rect width="180" height="88" rx="14" fill="${t.bgCard}" stroke="${t.border}" stroke-width="1"/>
-        <rect x="0" y="18" width="3.5" height="52" rx="1.75" fill="${k.col}">
-          <animate attributeName="opacity" values="1;0.35;1" dur="${(2.6 + idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
+      <g transform="translate(${x}, ${y})" ${isLight ? 'filter="url(#kSh)"' : ""}>
+        <rect width="152" height="100" rx="14" fill="${t.bgCard}" stroke="${t.borderStrong}" stroke-width="1.2"/>
+        <rect x="0" y="18" width="4.5" height="64" rx="2.25" fill="${k.col}">
+          <animate attributeName="opacity" values="1;0.35;1" dur="${(2.4 + idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
         </rect>
-        <text x="16" y="25" font-family="${MONO}" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="${t.muted}">${esc(k.label)}</text>
-        <text x="16" y="57" font-family="${SANS}" font-size="27" font-weight="800" fill="${t.fg}">${esc(k.value)}</text>
-        <text x="16" y="75" font-family="${MONO}" font-size="10" fill="${k.col}">${esc(k.sub)}</text>
+        <text x="16" y="28" font-family="${MONO}" font-size="11" font-weight="800" letter-spacing="0.5" fill="${t.muted}">${esc(k.label)}</text>
+        <text x="16" y="64" font-family="${SANS}" font-size="30" font-weight="800" fill="${t.fg}">${esc(k.value)}</text>
+        <text x="16" y="86" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${k.col}">${esc(k.sub)}</text>
       </g>`;
         })
         .join("")}
     </g>
 
     <!-- Vertical Divider -->
-    <line x1="628" y1="68" x2="628" y2="266" stroke="${t.border}" stroke-width="1"/>
+    <line x1="524" y1="72" x2="524" y2="294" stroke="${t.borderStrong}" stroke-width="1.2"/>
 
-    <!-- RIGHT PANEL: Code DNA Spectrum -->
-    <g transform="translate(658, 70)">
-      <text x="0" y="16" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="${t.fgSoft}">ACTIVE CODEBASE DISTRIBUTION</text>
-      <text x="${barW}" y="16" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${t.muted}">TOP REPOSITORIES</text>
+    <!-- RIGHT: Code DNA Spectrum -->
+    <g transform="translate(548, 72)">
+      <text x="0" y="16" font-family="${MONO}" font-size="12.5" font-weight="800" letter-spacing="0.9" fill="${t.fg}">ACTIVE CODEBASE DISTRIBUTION</text>
+      <text x="${barW}" y="16" text-anchor="end" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${t.muted}">TOP REPOS</text>
 
-      <!-- Composite Stacked Bar with Glint -->
+      <!-- Composite Bar -->
       <g transform="translate(0, 28)" clip-path="url(#dnaBarClip)">
-        <rect width="${barW}" height="12" fill="${t.barTrack}"/>
-        ${segs.map((s) => `<rect x="${s.x}" y="0" width="${s.w}" height="12" fill="${s.color}"/>`).join("")}
-        <rect x="-120" y="0" width="120" height="12" fill="url(#barGlint)">
-          <animate attributeName="x" values="-120;${barW + 120}" dur="3.0s" repeatCount="indefinite"/>
+        <rect width="${barW}" height="14" fill="${t.barTrack}"/>
+        ${segs.map((s) => `<rect x="${s.x}" y="0" width="${s.w}" height="14" fill="${s.color}"/>`).join("")}
+        <rect x="-120" y="0" width="110" height="14" fill="url(#barGlint)">
+          <animate attributeName="x" values="-120;${barW + 120}" dur="2.8s" repeatCount="indefinite"/>
         </rect>
       </g>
 
-      <!-- Individual Language Bars with Traveling Shimmer -->
-      <g transform="translate(0, 58)">
+      <!-- 5 Large Language Rows -->
+      <g transform="translate(0, 62)">
         ${metrics.languages
           .map((lang, i) => {
-            const y = i * 26;
+            const y = i * 30;
             const maxPct = Math.max(35, ...metrics.languages.map((l) => l.pct));
-            const fillW = Math.max(26, Math.round((lang.pct / maxPct) * 246));
+            const fillW = Math.max(30, Math.round((lang.pct / maxPct) * 188));
             return `
         <g transform="translate(0, ${y})">
-          <circle cx="6" cy="7" r="4.5" fill="${lang.color}">
-            <animate attributeName="opacity" values="1;0.4;1" dur="${(2.0 + i * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
+          <circle cx="6" cy="8" r="5" fill="${lang.color}">
+            <animate attributeName="opacity" values="1;0.35;1" dur="${(1.8 + i * 0.3).toFixed(2)}s" repeatCount="indefinite"/>
           </circle>
-          <text x="20" y="11" font-family="${MONO}" font-size="12" font-weight="700" fill="${t.fg}">${esc(lang.name)}</text>
-          <rect x="184" y="3" width="260" height="8" rx="4" fill="${t.barTrack}"/>
-          <clipPath id="lClip${i}"><rect x="184" y="3" width="${fillW}" height="8" rx="4"/></clipPath>
+          <text x="20" y="13" font-family="${MONO}" font-size="13.5" font-weight="700" fill="${t.fg}">${esc(lang.name)}</text>
+          <rect x="176" y="3" width="192" height="10" rx="5" fill="${t.barTrack}"/>
+          <clipPath id="lClip${i}"><rect x="176" y="3" width="${fillW}" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip${i})">
-            <rect x="184" y="3" width="${fillW}" height="8" rx="4" fill="${lang.color}"/>
-            <rect x="134" y="3" width="60" height="8" fill="url(#barGlint)">
-              <animate attributeName="x" values="120;450" dur="${(2.6 + i * 0.3).toFixed(2)}s" repeatCount="indefinite"/>
+            <rect x="176" y="3" width="${fillW}" height="10" rx="5" fill="${lang.color}"/>
+            <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
+              <animate attributeName="x" values="110;390" dur="${(2.3 + i * 0.28).toFixed(2)}s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="${barW}" y="11" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" fill="${t.fgSoft}">${lang.pct.toFixed(1)}%</text>
+          <text x="${barW}" y="13" text-anchor="end" font-family="${MONO}" font-size="13.5" font-weight="800" fill="${t.fgSoft}">${lang.pct.toFixed(1)}%</text>
         </g>`;
           })
           .join("")}
       </g>
 
-      <!-- Live EKG Heartbeat with Racing Glowing Pulse Dot -->
-      <g transform="translate(0, 192)">
-        <text x="0" y="8" font-family="${MONO}" font-size="9.5" font-weight="700" letter-spacing="1" fill="${t.muted}">ACTIVITY PULSE</text>
-        <path d="${ekgPath}" stroke="${t.border}" stroke-width="1.4" fill="none"/>
-        <path class="ekg-line" d="${ekgPath}" stroke="url(#ekgGrad)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        <circle r="3.4" fill="${t.accent2Soft}">
-          <animateMotion dur="3.2s" repeatCount="indefinite" path="${ekgPath}"/>
+      <!-- Live EKG Heartbeat -->
+      <g transform="translate(0, 214)">
+        <text x="0" y="9" font-family="${MONO}" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="${t.muted}">ACTIVITY PULSE</text>
+        <path d="${ekgPath}" stroke="${t.borderStrong}" stroke-width="1.6" fill="none"/>
+        <path class="ekg-line" d="${ekgPath}" stroke="url(#ekgGrad)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle r="4.5" fill="${t.accent2}" stroke="${isLight ? "#ffffff" : "none"}" stroke-width="${isLight ? "1.5" : "0"}">
+          <animateMotion dur="3.0s" repeatCount="indefinite" path="${ekgPath}"/>
         </circle>
       </g>
     </g>
   </g>
-  <rect x="1" y="1" width="1198" height="292" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="322" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   7. DUAL-PULSE ANIMATED ENERGY DIVIDER
+   7. DUAL-PULSE ANIMATED DIVIDER (1000 x 28)
    ============================================================================ */
 function buildDividerSvg(t) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="28" viewBox="0 0 1000 28" fill="none">
   <defs>
-    <linearGradient id="divLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="divLine" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.border}" stop-opacity="0"/>
       <stop offset="15%" stop-color="${t.borderStrong}"/>
-      <stop offset="50%" stop-color="${t.accent}" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="${t.accent}" stop-opacity="0.7"/>
       <stop offset="85%" stop-color="${t.borderStrong}"/>
       <stop offset="100%" stop-color="${t.border}" stop-opacity="0"/>
     </linearGradient>
@@ -1412,151 +1398,156 @@ function buildDividerSvg(t) {
     </linearGradient>
     <linearGradient id="pulseL" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${t.accent2}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${t.accent2Soft}"/>
+      <stop offset="50%" stop-color="${t.accent2}"/>
       <stop offset="100%" stop-color="${t.accent3}" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <line x1="20" y1="12" x2="1180" y2="12" stroke="url(#divLine)" stroke-width="1.2"/>
-  <rect x="0" y="10.5" width="220" height="3" rx="1.5" fill="url(#pulseR)">
-    <animate attributeName="x" values="-220;1220" dur="3.4s" repeatCount="indefinite"/>
+  <line x1="16" y1="14" x2="984" y2="14" stroke="url(#divLine)" stroke-width="1.6"/>
+  <rect x="0" y="12" width="210" height="4" rx="2" fill="url(#pulseR)">
+    <animate attributeName="x" values="-210;1020" dur="3.1s" repeatCount="indefinite"/>
   </rect>
-  <rect x="1200" y="10.5" width="180" height="3" rx="1.5" fill="url(#pulseL)">
-    <animate attributeName="x" values="1220;-180" dur="4.2s" repeatCount="indefinite"/>
+  <rect x="1000" y="12" width="170" height="4" rx="2" fill="url(#pulseL)">
+    <animate attributeName="x" values="1020;-170" dur="3.9s" repeatCount="indefinite"/>
   </rect>
-  <polygon points="600,5 607,12 600,19 593,12" fill="${t.bg0}" stroke="${t.accent}" stroke-width="1.5">
-    <animateTransform attributeName="transform" type="rotate" from="0 600 12" to="360 600 12" dur="12s" repeatCount="indefinite"/>
+  <polygon points="500,6 508,14 500,22 492,14" fill="${t.bgCard}" stroke="${t.accent}" stroke-width="2">
+    <animateTransform attributeName="transform" type="rotate" from="0 500 14" to="360 500 14" dur="10s" repeatCount="indefinite"/>
   </polygon>
-  <circle cx="600" cy="12" r="2.2" fill="${t.accent2Soft}">
-    <animate attributeName="r" values="1.6;3.2;1.6" dur="2s" repeatCount="indefinite"/>
+  <circle cx="500" cy="14" r="2.6" fill="${t.accent2}">
+    <animate attributeName="r" values="1.8;3.6;1.8" dur="1.8s" repeatCount="indefinite"/>
   </circle>
 </svg>`;
 }
 
 /* ============================================================================
-   8. ANIMATED HORIZON WAVE FOOTER (Triple Waves + Rising Star Sparks)
+   8. HORIZON FOOTER (1000 x 186) — SEPARATE HIGH-CONTRAST LIGHT & DARK WAVES
    ============================================================================ */
 function buildFooterSvg(t) {
-  const isDark = t.mode === "dark";
+  const isLight = t.mode === "light";
   const sparks = [
-    [110, 152, 2.0, 3.8, 0, t.accent],
-    [220, 156, 1.7, 4.5, 0.9, t.accent2],
-    [340, 148, 2.2, 4.1, 1.8, t.accent3],
-    [470, 155, 1.8, 4.8, 0.4, t.accentSoft],
-    [600, 150, 2.4, 3.9, 1.3, t.accent2Soft],
-    [730, 154, 1.9, 4.6, 2.2, t.accent],
-    [860, 149, 2.1, 4.0, 0.6, t.accent3],
-    [980, 156, 1.8, 4.7, 1.6, t.accent2],
-    [1095, 150, 2.2, 3.7, 2.5, t.accentSoft],
+    [90, 166, 2.8, 3.6, 0, t.accent],
+    [195, 170, 2.4, 4.3, 0.8, t.accent2],
+    [305, 162, 2.9, 3.9, 1.6, t.accent3],
+    [420, 168, 2.5, 4.5, 0.4, t.accentSoft],
+    [520, 164, 3.0, 3.7, 1.2, t.accent2],
+    [630, 170, 2.6, 4.4, 2.0, t.accent],
+    [740, 162, 2.8, 3.8, 0.6, t.accent3],
+    [850, 168, 2.5, 4.6, 1.5, t.accent2],
+    [930, 164, 2.9, 3.5, 2.3, t.accent],
   ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="168" viewBox="0 0 1200 168" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="186" viewBox="0 0 1000 186" fill="none">
   <defs>
-    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="168" gradientUnits="userSpaceOnUse">
+    <linearGradient id="fBg" x1="0" y1="0" x2="1000" y2="186" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bg0}"/>
       <stop offset="50%" stop-color="${t.bg1}"/>
       <stop offset="100%" stop-color="${t.bg0}"/>
     </linearGradient>
-    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="${isDark ? "0.38" : "0.26"}"/>
-      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="${isDark ? "0.38" : "0.26"}"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="${isDark ? "0.38" : "0.26"}"/>
+    <linearGradient id="wGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="${t.wave1Op}"/>
+      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="${t.wave1Op}"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="${t.wave1Op}"/>
     </linearGradient>
-    <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${t.accent2}" stop-opacity="${isDark ? "0.28" : "0.19"}"/>
-      <stop offset="50%" stop-color="${t.accent3}" stop-opacity="${isDark ? "0.26" : "0.17"}"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="${isDark ? "0.28" : "0.19"}"/>
+    <linearGradient id="wGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.accent2}" stop-opacity="${t.wave2Op}"/>
+      <stop offset="50%" stop-color="${t.accent3}" stop-opacity="${t.wave2Op}"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="${t.wave2Op}"/>
     </linearGradient>
-    <linearGradient id="wave3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${t.accent3}" stop-opacity="${isDark ? "0.22" : "0.14"}"/>
-      <stop offset="100%" stop-color="${t.accent2}" stop-opacity="${isDark ? "0.22" : "0.14"}"/>
+    <linearGradient id="wGrad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.accent3}" stop-opacity="${t.wave3Op}"/>
+      <stop offset="100%" stop-color="${t.accent2}" stop-opacity="${t.wave3Op}"/>
     </linearGradient>
     <clipPath id="fClip">
-      <rect x="1" y="1" width="1198" height="166" rx="18"/>
+      <rect x="1" y="1" width="998" height="184" rx="18"/>
     </clipPath>
   </defs>
 
   <style>
-    .w-drift-1 { animation: wMove1 8.5s linear infinite; }
-    @keyframes wMove1 { from { transform: translateX(0px); } to { transform: translateX(-600px); } }
-    .w-drift-2 { animation: wMove2 12s linear infinite; }
-    @keyframes wMove2 { from { transform: translateX(-600px); } to { transform: translateX(0px); } }
-    .w-drift-3 { animation: wMove1 16s linear infinite; }
+    .w-drift-1 { animation: wMove1 7.5s linear infinite; }
+    @keyframes wMove1 { from { transform: translateX(0px); } to { transform: translateX(-500px); } }
+    .w-drift-2 { animation: wMove2 10.5s linear infinite; }
+    @keyframes wMove2 { from { transform: translateX(-500px); } to { transform: translateX(0px); } }
+    .w-drift-3 { animation: wMove1 14s linear infinite; }
   </style>
 
   <g clip-path="url(#fClip)">
-    <rect width="1200" height="168" fill="url(#fBg)"/>
+    <rect width="1000" height="186" fill="url(#fBg)"/>
 
-    <!-- Triple Layered Drifting Horizon Sine Waves -->
+    <!-- Triple Drifting Horizon Layers -->
     <g class="w-drift-3">
-      <path d="M 0 104 Q 150 70 300 104 T 600 104 T 900 104 T 1200 104 T 1500 104 T 1800 104 L 1800 168 L 0 168 Z" fill="url(#wave3)"/>
+      <path d="M 0 112 Q 125 76 250 112 T 500 112 T 750 112 T 1000 112 T 1250 112 T 1500 112 L 1500 186 L 0 186 Z" fill="url(#wGrad3)"/>
     </g>
     <g class="w-drift-1">
-      <path d="M 0 114 Q 150 80 300 114 T 600 114 T 900 114 T 1200 114 T 1500 114 T 1800 114 L 1800 168 L 0 168 Z" fill="url(#wave1)"/>
+      <path d="M 0 124 Q 125 88 250 124 T 500 124 T 750 124 T 1000 124 T 1250 124 T 1500 124 L 1500 186 L 0 186 Z" fill="url(#wGrad1)"/>
     </g>
     <g class="w-drift-2">
-      <path d="M 0 128 Q 150 96 300 128 T 600 128 T 900 128 T 1200 128 T 1500 128 T 1800 128 L 1800 168 L 0 168 Z" fill="url(#wave2)"/>
+      <path d="M 0 138 Q 125 104 250 138 T 500 138 T 750 138 T 1000 138 T 1250 138 T 1500 138 L 1500 186 L 0 186 Z" fill="url(#wGrad2)"/>
     </g>
 
-    <!-- Rising Ember Sparks -->
+    <!-- Rising Colored Sparks -->
     ${sparks
       .map(
         ([x, y, r, dur, delay, col]) => `
     <circle cx="${x}" cy="${y}" r="${r}" fill="${col}">
-      <animate attributeName="cy" values="${y};22" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="${y};20" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;${t.sparkOp};0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>
     </circle>`
       )
       .join("")}
 
-    <!-- Closing Signature -->
-    <text x="600" y="54" text-anchor="middle" font-family="${SANS}" font-size="22" font-weight="800" letter-spacing="-0.3" fill="${t.fg}">Let&apos;s Build Something Extraordinary Together</text>
-    <text x="600" y="80" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="600" letter-spacing="1.2" fill="${t.fgSoft}">MD. SHAMSUDDOHA  ·  CRAFTED WITH PRECISION IN NOAKHALI, BANGLADESH</text>
-    <text x="600" y="140" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${t.fg}">© MD. SHAMSUDDOHA  //  STAR A REPO IF MY WORK INSPIRED YOU ★</text>
+    <!-- Large Crisp Closing Typography -->
+    <text x="500" y="54" text-anchor="middle" font-family="${SANS}" font-size="25" font-weight="800" letter-spacing="-0.4" fill="${t.fg}">Let&apos;s Build Something Extraordinary Together</text>
+    <text x="500" y="84" text-anchor="middle" font-family="${MONO}" font-size="13.5" font-weight="700" letter-spacing="1.0" fill="${t.fgSoft}">MD. SHAMSUDDOHA · CRAFTED IN NOAKHALI, BANGLADESH</text>
+
+    <!-- Frosted High-Contrast Copyright Pill (always 100% legible over waves!) -->
+    <rect x="228" y="132" width="544" height="32" rx="16" fill="${t.footerPillBg}" stroke="${isLight ? t.borderStrong : t.border}" stroke-width="1.2"/>
+    <text x="500" y="152.5" text-anchor="middle" font-family="${MONO}" font-size="12.5" font-weight="800" letter-spacing="1.1" fill="${t.footerPillText}">© MD. SHAMSUDDOHA // STAR A REPO IF INSPIRED ★</text>
   </g>
-  <rect x="1" y="1" width="1198" height="166" rx="18" stroke="${t.borderStrong}" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="184" rx="18" stroke="${t.borderStrong}" stroke-width="1.5" fill="none"/>
 </svg>`;
 }
 
 /* ============================================================================
-   9. CLICKABLE ANIMATED GLASS CTA PILL BUTTONS
+   9. CLICKABLE ANIMATED GLASS CTA PILL BUTTONS (Bold & Clear in Light + Dark)
    ============================================================================ */
 function buildCtaButtonSvg(t, cfg) {
-  const isDark = t.mode === "dark";
+  const isLight = t.mode === "light";
   const w = cfg.width || 202;
-  const h = 44;
+  const h = 46;
   const isPrimary = cfg.primary;
   const bg = isPrimary ? t.accent : t.bgCard;
   const textCol = isPrimary ? "#ffffff" : t.fg;
   const strokeCol = isPrimary ? t.accentSoft : cfg.accentColor || t.borderStrong;
+  const glintColor = isPrimary ? "#ffffff" : isLight ? (cfg.accentColor || t.accent) : "#ffffff";
+  const glintOp = isPrimary ? "0.45" : t.btnGlintOp;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
   <defs>
     <linearGradient id="btnGrad" x1="0" y1="0" x2="${w}" y2="${h}" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.accent}"/>
-      <stop offset="100%" stop-color="${t.accentSoft}"/>
+      <stop offset="100%" stop-color="${isLight ? "#c2410c" : t.accentSoft}"/>
     </linearGradient>
     <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="${isPrimary ? "0.42" : isDark ? "0.18" : "0.38"}"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${glintColor}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${glintColor}" stop-opacity="${glintOp}"/>
+      <stop offset="100%" stop-color="${glintColor}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="btnClip">
-      <rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" rx="22"/>
+      <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="23"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#btnClip)">
-    <rect width="${w}" height="${h}" rx="22" fill="${isPrimary ? "url(#btnGrad)" : bg}"/>
-    <rect x="-80" y="-10" width="66" height="${h + 20}" transform="skewX(-22)" fill="url(#sheenGrad)">
-      <animate attributeName="x" values="-90;${w + 90}" dur="${cfg.sheenDur || "3.2s"}" begin="${cfg.sheenDelay || "0s"}" repeatCount="indefinite"/>
+    <rect width="${w}" height="${h}" rx="23" fill="${isPrimary ? "url(#btnGrad)" : bg}"/>
+    <rect x="-80" y="-10" width="70" height="${h + 20}" transform="skewX(-22)" fill="url(#sheenGrad)">
+      <animate attributeName="x" values="-90;${w + 90}" dur="${cfg.sheenDur || "3.0s"}" begin="${cfg.sheenDelay || "0s"}" repeatCount="indefinite"/>
     </rect>
-    <g transform="translate(22, 22)">
+    <g transform="translate(24, 23)">
       ${cfg.iconSvg(isPrimary ? "#ffffff" : cfg.accentColor || t.accent)}
     </g>
-    <text x="${Math.round(w / 2) + 10}" y="26.5" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="0.8" fill="${textCol}">${esc(cfg.label)}</text>
+    <text x="${Math.round(w / 2) + 11}" y="28" text-anchor="middle" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="0.7" fill="${textCol}">${esc(cfg.label)}</text>
   </g>
-  <rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" rx="22" stroke="${strokeCol}" stroke-opacity="${isPrimary ? "0.9" : "0.7"}" stroke-width="1.3" fill="none"/>
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="23" stroke="${strokeCol}" stroke-width="${isLight ? "1.8" : "1.4"}" fill="none"/>
 </svg>`;
 }
 
@@ -1569,48 +1560,48 @@ async function main() {
       name: "btn-portfolio",
       cfg: () => ({
         label: "3D PORTFOLIO",
-        width: 196,
+        width: 202,
         primary: true,
-        sheenDur: "2.8s",
+        sheenDur: "2.6s",
         sheenDelay: "0s",
         iconSvg: (c) =>
-          `<circle cx="0" cy="0" r="7.5" stroke="${c}" stroke-width="1.6" fill="none"/><ellipse cx="0" cy="0" rx="3.4" ry="7.5" stroke="${c}" stroke-width="1.2" fill="none"/><line x1="-7.5" y1="0" x2="7.5" y2="0" stroke="${c}" stroke-width="1.2"/>`,
+          `<circle cx="0" cy="0" r="8" stroke="${c}" stroke-width="1.8" fill="none"/><ellipse cx="0" cy="0" rx="3.6" ry="8" stroke="${c}" stroke-width="1.4" fill="none"/><line x1="-8" y1="0" x2="8" y2="0" stroke="${c}" stroke-width="1.4"/>`,
       }),
     },
     {
       name: "btn-linkedin",
       cfg: (t) => ({
         label: "LINKEDIN",
-        width: 168,
+        width: 174,
         accentColor: t.accent2,
-        sheenDur: "3.8s",
-        sheenDelay: "0.8s",
+        sheenDur: "3.4s",
+        sheenDelay: "0.7s",
         iconSvg: (c) =>
-          `<rect x="-7" y="-7" width="14" height="14" rx="3" stroke="${c}" stroke-width="1.6" fill="none"/><circle cx="-3" cy="-2.5" r="1.2" fill="${c}"/><line x1="-3" y1="0" x2="-3" y2="4" stroke="${c}" stroke-width="1.5"/><path d="M0.5 4 L0.5 0.6 C0.5 -0.6 3.5 -0.6 3.5 0.8 L3.5 4" stroke="${c}" stroke-width="1.5" fill="none"/>`,
+          `<rect x="-7.5" y="-7.5" width="15" height="15" rx="3" stroke="${c}" stroke-width="1.8" fill="none"/><circle cx="-3.2" cy="-2.5" r="1.3" fill="${c}"/><line x1="-3.2" y1="0" x2="-3.2" y2="4.2" stroke="${c}" stroke-width="1.7"/><path d="M0.6 4.2 L0.6 0.6 C0.6 -0.8 3.8 -0.8 3.8 0.9 L3.8 4.2" stroke="${c}" stroke-width="1.7" fill="none"/>`,
       }),
     },
     {
       name: "btn-email",
       cfg: (t) => ({
         label: "EMAIL ME",
-        width: 168,
+        width: 174,
         accentColor: t.accent3,
-        sheenDur: "4.2s",
-        sheenDelay: "1.6s",
+        sheenDur: "3.8s",
+        sheenDelay: "1.4s",
         iconSvg: (c) =>
-          `<rect x="-8" y="-5.5" width="16" height="11" rx="2" stroke="${c}" stroke-width="1.6" fill="none"/><path d="M-7.5 -4.5 L0 1 L7.5 -4.5" stroke="${c}" stroke-width="1.5" fill="none"/>`,
+          `<rect x="-8.5" y="-6" width="17" height="12" rx="2.2" stroke="${c}" stroke-width="1.8" fill="none"/><path d="M-7.8 -4.8 L0 1.2 L7.8 -4.8" stroke="${c}" stroke-width="1.7" fill="none"/>`,
       }),
     },
     {
       name: "btn-resume",
       cfg: (t) => ({
         label: "VIEW CV / PDF",
-        width: 190,
+        width: 198,
         accentColor: t.accent,
-        sheenDur: "4.6s",
-        sheenDelay: "2.4s",
+        sheenDur: "4.2s",
+        sheenDelay: "2.1s",
         iconSvg: (c) =>
-          `<path d="M-5.5 -7.5 L2 -7.5 L6 -3.5 L6 7.5 L-5.5 7.5 Z" stroke="${c}" stroke-width="1.5" fill="none"/><path d="M2 -7.5 L2 -3.5 L6 -3.5" stroke="${c}" stroke-width="1.4" fill="none"/><line x1="-2.5" y1="0.5" x2="3" y2="0.5" stroke="${c}" stroke-width="1.3"/><line x1="-2.5" y1="3.5" x2="2" y2="3.5" stroke="${c}" stroke-width="1.3"/>`,
+          `<path d="M-6 -8 L2 -8 L6.5 -3.5 L6.5 8 L-6 8 Z" stroke="${c}" stroke-width="1.7" fill="none"/><path d="M2 -8 L2 -3.5 L6.5 -3.5" stroke="${c}" stroke-width="1.5" fill="none"/><line x1="-2.8" y1="0.8" x2="3.2" y2="0.8" stroke="${c}" stroke-width="1.5"/><line x1="-2.8" y1="4" x2="2.2" y2="4" stroke="${c}" stroke-width="1.5"/>`,
       }),
     },
   ];
@@ -1627,8 +1618,6 @@ async function main() {
     ...ctaButtons.map((b) => [b.name, (t) => buildCtaButtonSvg(t, b.cfg(t))]),
   ];
 
-  // When run from GitHub Actions with --telemetry-only, refresh live hero & telemetry SVGs only
-  // (leaving the live platane/snk contribution snake SVGs untouched).
   const telemetryOnly = process.argv.includes("--telemetry-only");
 
   for (const [name, fn] of generators) {

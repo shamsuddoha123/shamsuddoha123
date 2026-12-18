@@ -1,94 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="168" viewBox="0 0 1200 168" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="186" viewBox="0 0 1000 186" fill="none">
   <defs>
-    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="168" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f7f4ee"/>
-      <stop offset="50%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f7f4ee"/>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1000" y2="186" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f6"/>
     </linearGradient>
-    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d9480f" stop-opacity="0.26"/>
-      <stop offset="50%" stop-color="#0f766e" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#d9480f" stop-opacity="0.26"/>
+    <linearGradient id="wGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#0d9488" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.55"/>
     </linearGradient>
-    <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.19"/>
-      <stop offset="50%" stop-color="#b45309" stop-opacity="0.17"/>
-      <stop offset="100%" stop-color="#d9480f" stop-opacity="0.19"/>
+    <linearGradient id="wGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.42"/>
     </linearGradient>
-    <linearGradient id="wave3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#b45309" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.14"/>
+    <linearGradient id="wGrad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.30"/>
     </linearGradient>
     <clipPath id="fClip">
-      <rect x="1" y="1" width="1198" height="166" rx="18"/>
+      <rect x="1" y="1" width="998" height="184" rx="18"/>
     </clipPath>
   </defs>
 
   <style>
-    .w-drift-1 { animation: wMove1 8.5s linear infinite; }
-    @keyframes wMove1 { from { transform: translateX(0px); } to { transform: translateX(-600px); } }
-    .w-drift-2 { animation: wMove2 12s linear infinite; }
-    @keyframes wMove2 { from { transform: translateX(-600px); } to { transform: translateX(0px); } }
-    .w-drift-3 { animation: wMove1 16s linear infinite; }
+    .w-drift-1 { animation: wMove1 7.5s linear infinite; }
+    @keyframes wMove1 { from { transform: translateX(0px); } to { transform: translateX(-500px); } }
+    .w-drift-2 { animation: wMove2 10.5s linear infinite; }
+    @keyframes wMove2 { from { transform: translateX(-500px); } to { transform: translateX(0px); } }
+    .w-drift-3 { animation: wMove1 14s linear infinite; }
   </style>
 
   <g clip-path="url(#fClip)">
-    <rect width="1200" height="168" fill="url(#fBg)"/>
+    <rect width="1000" height="186" fill="url(#fBg)"/>
 
-    <!-- Triple Layered Drifting Horizon Sine Waves -->
+    <!-- Triple Drifting Horizon Layers -->
     <g class="w-drift-3">
-      <path d="M 0 104 Q 150 70 300 104 T 600 104 T 900 104 T 1200 104 T 1500 104 T 1800 104 L 1800 168 L 0 168 Z" fill="url(#wave3)"/>
+      <path d="M 0 112 Q 125 76 250 112 T 500 112 T 750 112 T 1000 112 T 1250 112 T 1500 112 L 1500 186 L 0 186 Z" fill="url(#wGrad3)"/>
     </g>
     <g class="w-drift-1">
-      <path d="M 0 114 Q 150 80 300 114 T 600 114 T 900 114 T 1200 114 T 1500 114 T 1800 114 L 1800 168 L 0 168 Z" fill="url(#wave1)"/>
+      <path d="M 0 124 Q 125 88 250 124 T 500 124 T 750 124 T 1000 124 T 1250 124 T 1500 124 L 1500 186 L 0 186 Z" fill="url(#wGrad1)"/>
     </g>
     <g class="w-drift-2">
-      <path d="M 0 128 Q 150 96 300 128 T 600 128 T 900 128 T 1200 128 T 1500 128 T 1800 128 L 1800 168 L 0 168 Z" fill="url(#wave2)"/>
+      <path d="M 0 138 Q 125 104 250 138 T 500 138 T 750 138 T 1000 138 T 1250 138 T 1500 138 L 1500 186 L 0 186 Z" fill="url(#wGrad2)"/>
     </g>
 
-    <!-- Rising Ember Sparks -->
+    <!-- Rising Colored Sparks -->
     
-    <circle cx="110" cy="152" r="2" fill="#d9480f">
-      <animate attributeName="cy" values="152;22" dur="3.8s" begin="0s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="3.8s" begin="0s" repeatCount="indefinite"/>
+    <circle cx="90" cy="166" r="2.8" fill="#ea580c">
+      <animate attributeName="cy" values="166;20" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="3.6s" begin="0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="220" cy="156" r="1.7" fill="#0f766e">
-      <animate attributeName="cy" values="156;22" dur="4.5s" begin="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4.5s" begin="0.9s" repeatCount="indefinite"/>
+    <circle cx="195" cy="170" r="2.4" fill="#0d9488">
+      <animate attributeName="cy" values="170;20" dur="4.3s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="4.3s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="340" cy="148" r="2.2" fill="#b45309">
-      <animate attributeName="cy" values="148;22" dur="4.1s" begin="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4.1s" begin="1.8s" repeatCount="indefinite"/>
+    <circle cx="305" cy="162" r="2.9" fill="#d97706">
+      <animate attributeName="cy" values="162;20" dur="3.9s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="3.9s" begin="1.6s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="470" cy="155" r="1.8" fill="#ea580c">
-      <animate attributeName="cy" values="155;22" dur="4.8s" begin="0.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4.8s" begin="0.4s" repeatCount="indefinite"/>
+    <circle cx="420" cy="168" r="2.5" fill="#c2410c">
+      <animate attributeName="cy" values="168;20" dur="4.5s" begin="0.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="4.5s" begin="0.4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="600" cy="150" r="2.4" fill="#14b8a6">
-      <animate attributeName="cy" values="150;22" dur="3.9s" begin="1.3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="3.9s" begin="1.3s" repeatCount="indefinite"/>
+    <circle cx="520" cy="164" r="3" fill="#0d9488">
+      <animate attributeName="cy" values="164;20" dur="3.7s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="3.7s" begin="1.2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="730" cy="154" r="1.9" fill="#d9480f">
-      <animate attributeName="cy" values="154;22" dur="4.6s" begin="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4.6s" begin="2.2s" repeatCount="indefinite"/>
+    <circle cx="630" cy="170" r="2.6" fill="#ea580c">
+      <animate attributeName="cy" values="170;20" dur="4.4s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="4.4s" begin="2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="860" cy="149" r="2.1" fill="#b45309">
-      <animate attributeName="cy" values="149;22" dur="4s" begin="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+    <circle cx="740" cy="162" r="2.8" fill="#d97706">
+      <animate attributeName="cy" values="162;20" dur="3.8s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="3.8s" begin="0.6s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="980" cy="156" r="1.8" fill="#0f766e">
-      <animate attributeName="cy" values="156;22" dur="4.7s" begin="1.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="4.7s" begin="1.6s" repeatCount="indefinite"/>
+    <circle cx="850" cy="168" r="2.5" fill="#0d9488">
+      <animate attributeName="cy" values="168;20" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="1095" cy="150" r="2.2" fill="#ea580c">
-      <animate attributeName="cy" values="150;22" dur="3.7s" begin="2.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.9;0" dur="3.7s" begin="2.5s" repeatCount="indefinite"/>
+    <circle cx="930" cy="164" r="2.9" fill="#ea580c">
+      <animate attributeName="cy" values="164;20" dur="3.5s" begin="2.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="3.5s" begin="2.3s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Closing Signature -->
-    <text x="600" y="54" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3" fill="#121316">Let&apos;s Build Something Extraordinary Together</text>
-    <text x="600" y="80" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#3d4049">MD. SHAMSUDDOHA  ·  CRAFTED WITH PRECISION IN NOAKHALI, BANGLADESH</text>
-    <text x="600" y="140" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#121316">© MD. SHAMSUDDOHA  //  STAR A REPO IF MY WORK INSPIRED YOU ★</text>
+    <!-- Large Crisp Closing Typography -->
+    <text x="500" y="54" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#090d16">Let&apos;s Build Something Extraordinary Together</text>
+    <text x="500" y="84" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="1.0" fill="#1e293b">MD. SHAMSUDDOHA · CRAFTED IN NOAKHALI, BANGLADESH</text>
+
+    <!-- Frosted High-Contrast Copyright Pill (always 100% legible over waves!) -->
+    <rect x="228" y="132" width="544" height="32" rx="16" fill="rgba(255,255,255,0.92)" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="500" y="152.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" letter-spacing="1.1" fill="#090d16">© MD. SHAMSUDDOHA // STAR A REPO IF INSPIRED ★</text>
   </g>
-  <rect x="1" y="1" width="1198" height="166" rx="18" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="184" rx="18" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
 </svg>

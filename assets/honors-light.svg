@@ -1,108 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="178" viewBox="0 0 1200 178" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="204" viewBox="0 0 1000 204" fill="none">
   <defs>
-    <linearGradient id="hBg" x1="0" y1="0" x2="1200" y2="178" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f7f4ee"/>
-      <stop offset="50%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f7f4ee"/>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1000" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f6"/>
     </linearGradient>
     <linearGradient id="hGlint" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
     </linearGradient>
+    <filter id="hSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(15,23,42,0.10)"/>
+    </filter>
     <clipPath id="hClip">
-      <rect x="1" y="1" width="1198" height="176" rx="18"/>
+      <rect x="1" y="1" width="998" height="202" rx="18"/>
     </clipPath>
     <clipPath id="mCardClip">
-      <rect width="368" height="108" rx="14"/>
+      <rect width="306" height="124" rx="14"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#hClip)">
-    <rect width="1200" height="178" fill="url(#hBg)"/>
+    <rect width="1000" height="204" fill="url(#hBg)"/>
 
-    <circle cx="34" cy="28" r="4.2" fill="#b45309">
-      <animate attributeName="r" values="3.5;5.5;3.5" dur="2.2s" repeatCount="indefinite"/>
+    <circle cx="30" cy="32" r="5" fill="#d97706">
+      <animate attributeName="r" values="3.8;6;3.8" dur="2.0s" repeatCount="indefinite"/>
     </circle>
-    <text x="48" y="32.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="#3d4049">COMPETITIVE PODIUM  //  NATIONAL &amp; INTERNATIONAL HONORS</text>
-    <text x="1166" y="32.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#b45309">6 RECOGNITIONS · 2025</text>
+    <text x="45" y="37" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800" letter-spacing="1.3" fill="#090d16">COMPETITIVE PODIUM // NATIONAL &amp; INT&apos;L HONORS</text>
+    <text x="974" y="37" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#d97706">6 AWARDS · 2025</text>
 
     
-    <g transform="translate(28, 48)">
+    <g transform="translate(24, 56)" filter="url(#hSh)">
       <g clip-path="url(#mCardClip)">
-        <rect width="368" height="108" rx="14" fill="#fffdf9"/>
-        <rect x="-100" y="-10" width="76" height="130" transform="skewX(-22)" fill="url(#hGlint)">
-          <animate attributeName="x" values="-120;480" dur="4.6s" begin="0s" repeatCount="indefinite"/>
+        <rect width="306" height="124" rx="14" fill="#ffffff"/>
+        <rect x="-100" y="-10" width="84" height="148" transform="skewX(-22)" fill="url(#hGlint)">
+          <animate attributeName="x" values="-120;420" dur="4.2s" begin="0s" repeatCount="indefinite"/>
         </rect>
-        <rect x="0" y="0" width="4" height="108" fill="#b45309"/>
+        <rect x="0" y="0" width="5" height="124" fill="#d97706"/>
       </g>
-      <rect width="368" height="108" rx="14" stroke="rgba(18,19,22,0.22)" stroke-width="1.1" fill="none"/>
+      <rect width="306" height="124" rx="14" stroke="#94a3b8" stroke-width="1.3" fill="none"/>
 
-      <!-- Rotating Award Halo -->
-      <g transform="translate(50, 54)">
-        <circle cx="0" cy="0" r="28" fill="#b45309" fill-opacity="0.12"/>
-        <circle cx="0" cy="0" r="24" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+      <!-- Rotating Star Halo -->
+      <g transform="translate(46, 62)">
+        <circle cx="0" cy="0" r="27" fill="#d97706" fill-opacity="0.16"/>
+        <circle cx="0" cy="0" r="23" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite"/>
         </circle>
-        <polygon points="0,-12 3.5,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.5,-4" fill="#b45309">
-          <animateTransform attributeName="transform" type="scale" values="0.95;1.08;0.95" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+        <polygon points="0,-12 3.6,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.6,-4" fill="#d97706">
+          <animateTransform attributeName="transform" type="scale" values="0.92;1.12;0.92" dur="2.2s" begin="0s" repeatCount="indefinite"/>
         </polygon>
       </g>
 
-      <text x="94" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#b45309">1ST · CHAMPION</text>
-      <text x="94" y="61" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#121316">AUST Rover Challenge</text>
-      <text x="94" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">ARC 2.0 · National Robotics (2025)</text>
+      <text x="86" y="38" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#d97706">1ST · CHAMPION</text>
+      <text x="86" y="68" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#090d16">AUST Rover Challenge</text>
+      <text x="86" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#334155">ARC 2.0 · National Robotics (2025)</text>
     </g>
-    <g transform="translate(416, 48)">
+    <g transform="translate(347, 56)" filter="url(#hSh)">
       <g clip-path="url(#mCardClip)">
-        <rect width="368" height="108" rx="14" fill="#fffdf9"/>
-        <rect x="-100" y="-10" width="76" height="130" transform="skewX(-22)" fill="url(#hGlint)">
-          <animate attributeName="x" values="-120;480" dur="4.6s" begin="1.4s" repeatCount="indefinite"/>
+        <rect width="306" height="124" rx="14" fill="#ffffff"/>
+        <rect x="-100" y="-10" width="84" height="148" transform="skewX(-22)" fill="url(#hGlint)">
+          <animate attributeName="x" values="-120;420" dur="4.2s" begin="1.3s" repeatCount="indefinite"/>
         </rect>
-        <rect x="0" y="0" width="4" height="108" fill="#64748b"/>
+        <rect x="0" y="0" width="5" height="124" fill="#334155"/>
       </g>
-      <rect width="368" height="108" rx="14" stroke="rgba(18,19,22,0.22)" stroke-width="1.1" fill="none"/>
+      <rect width="306" height="124" rx="14" stroke="#94a3b8" stroke-width="1.3" fill="none"/>
 
-      <!-- Rotating Award Halo -->
-      <g transform="translate(50, 54)">
-        <circle cx="0" cy="0" r="28" fill="#64748b" fill-opacity="0.12"/>
-        <circle cx="0" cy="0" r="24" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
-          <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="14s" repeatCount="indefinite"/>
+      <!-- Rotating Star Halo -->
+      <g transform="translate(46, 62)">
+        <circle cx="0" cy="0" r="27" fill="#334155" fill-opacity="0.16"/>
+        <circle cx="0" cy="0" r="23" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="12s" repeatCount="indefinite"/>
         </circle>
-        <polygon points="0,-12 3.5,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.5,-4" fill="#64748b">
-          <animateTransform attributeName="transform" type="scale" values="0.95;1.08;0.95" dur="2.6s" begin="1.4s" repeatCount="indefinite"/>
+        <polygon points="0,-12 3.6,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.6,-4" fill="#334155">
+          <animateTransform attributeName="transform" type="scale" values="0.92;1.12;0.92" dur="2.2s" begin="1.3s" repeatCount="indefinite"/>
         </polygon>
       </g>
 
-      <text x="94" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#64748b">2ND · RUNNER-UP</text>
-      <text x="94" y="61" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#121316">IUT Automech 2025</text>
-      <text x="94" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">International Robotics Hackathon</text>
+      <text x="86" y="38" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#334155">2ND · RUNNER-UP</text>
+      <text x="86" y="68" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#090d16">IUT Automech 2025</text>
+      <text x="86" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Int&apos;l Robotics Hackathon</text>
     </g>
-    <g transform="translate(804, 48)">
+    <g transform="translate(670, 56)" filter="url(#hSh)">
       <g clip-path="url(#mCardClip)">
-        <rect width="368" height="108" rx="14" fill="#fffdf9"/>
-        <rect x="-100" y="-10" width="76" height="130" transform="skewX(-22)" fill="url(#hGlint)">
-          <animate attributeName="x" values="-120;480" dur="4.6s" begin="2.8s" repeatCount="indefinite"/>
+        <rect width="306" height="124" rx="14" fill="#ffffff"/>
+        <rect x="-100" y="-10" width="84" height="148" transform="skewX(-22)" fill="url(#hGlint)">
+          <animate attributeName="x" values="-120;420" dur="4.2s" begin="2.6s" repeatCount="indefinite"/>
         </rect>
-        <rect x="0" y="0" width="4" height="108" fill="#c2410c"/>
+        <rect x="0" y="0" width="5" height="124" fill="#c2410c"/>
       </g>
-      <rect width="368" height="108" rx="14" stroke="rgba(18,19,22,0.22)" stroke-width="1.1" fill="none"/>
+      <rect width="306" height="124" rx="14" stroke="#94a3b8" stroke-width="1.3" fill="none"/>
 
-      <!-- Rotating Award Halo -->
-      <g transform="translate(50, 54)">
-        <circle cx="0" cy="0" r="28" fill="#c2410c" fill-opacity="0.12"/>
-        <circle cx="0" cy="0" r="24" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+      <!-- Rotating Star Halo -->
+      <g transform="translate(46, 62)">
+        <circle cx="0" cy="0" r="27" fill="#c2410c" fill-opacity="0.16"/>
+        <circle cx="0" cy="0" r="23" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite"/>
         </circle>
-        <polygon points="0,-12 3.5,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.5,-4" fill="#c2410c">
-          <animateTransform attributeName="transform" type="scale" values="0.95;1.08;0.95" dur="2.6s" begin="2.8s" repeatCount="indefinite"/>
+        <polygon points="0,-12 3.6,-4 12,-3 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3 -3.6,-4" fill="#c2410c">
+          <animateTransform attributeName="transform" type="scale" values="0.92;1.12;0.92" dur="2.2s" begin="2.6s" repeatCount="indefinite"/>
         </polygon>
       </g>
 
-      <text x="94" y="34" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#c2410c">3RD · BRONZE MEDAL</text>
-      <text x="94" y="61" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#121316">ISIF / IYSA 2025</text>
-      <text x="94" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">Int&apos;l Science &amp; Innovation Fair</text>
+      <text x="86" y="38" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#c2410c">3RD · BRONZE MEDAL</text>
+      <text x="86" y="68" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#090d16">ISIF / IYSA 2025</text>
+      <text x="86" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Int&apos;l Science &amp; Innovation Fair</text>
     </g>
   </g>
-  <rect x="1" y="1" width="1198" height="176" rx="18" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="998" height="202" rx="18" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
 </svg>

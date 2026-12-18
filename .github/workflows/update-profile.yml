@@ -33,7 +33,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             assets/snake-dark.svg?palette=github-dark&color_snake=#2dd4bf&color_dots=#161620,#2a201b,#7c3413,#c2410c,#f97316
-            assets/snake-light.svg?palette=github-light&color_snake=#0f766e&color_dots=#ebe5d8,#f6d5c1,#f3a273,#ea580c,#c2410c
+            assets/snake-light.svg?palette=github-light&color_snake=#0d9488&color_dots=#e2e8f0,#fed7aa,#fb923c,#ea580c,#9a3412
 
       - name: Commit & push updated animated SVGs
         run: |
