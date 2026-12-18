@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" fill="none">
+  <defs>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="168" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9480f"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="btnClip">
+      <rect x="0.75" y="0.75" width="166.5" height="42.5" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#btnClip)">
+    <rect width="168" height="44" rx="22" fill="#fffdf9"/>
+    <!-- Animated diagonal sheen sweep -->
+    <rect x="-80" y="-10" width="62" height="64" transform="skewX(-22)" fill="url(#sheenGrad)">
+      <animate attributeName="x" values="-90;258" dur="5.2s" begin="1.1s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Accent Icon Dot / Glyph -->
+    <g transform="translate(22, 22)">
+      <rect x="-7" y="-7" width="14" height="14" rx="3" stroke="#0f766e" stroke-width="1.6" fill="none"/><circle cx="-3" cy="-2.5" r="1.2" fill="#0f766e"/><line x1="-3" y1="0" x2="-3" y2="4" stroke="#0f766e" stroke-width="1.5"/><path d="M0.5 4 L0.5 0.6 C0.5 -0.6 3.5 -0.6 3.5 0.8 L3.5 4" stroke="#0f766e" stroke-width="1.5" fill="none"/>
+    </g>
+    <text x="94" y="26.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.8" fill="#121316">LINKEDIN</text>
+  </g>
+  <rect x="0.75" y="0.75" width="166.5" height="42.5" rx="22" stroke="#0f766e" stroke-opacity="0.65" stroke-width="1.3" fill="none"/>
+</svg>

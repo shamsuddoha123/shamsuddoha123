@@ -1,0 +1,48 @@
+name: Update Shamsuddoha OS Profile Telemetry & Snake
+
+on:
+  schedule:
+    # Auto-sync live GitHub telemetry & contribution snake every 12 hours
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh live animated Hero & Telemetry SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-assets.mjs --telemetry-only
+
+      - name: Generate live Dark & Light Contribution Snakes
+        uses: platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark&color_snake=14b8a6&color_dots=#161620,#2a201b,#7c3413,#c2410c,#f97316
+            assets/snake-light.svg?palette=github-light&color_snake=0f766e&color_dots=#ebe5d8,#f6d5c1,#f3a273,#ea580c,#c2410c
+
+      - name: Commit & push updated animated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --staged --quiet; then
+            echo "No telemetry changes to commit."
+          else
+            git commit -m "chore(telemetry): sync live GitHub stats & snake"
+            git push
+          fi

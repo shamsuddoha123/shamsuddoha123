@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24" fill="none">
+  <defs>
+    <linearGradient id="divLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(246,243,236,0.12)" stop-opacity="0"/>
+      <stop offset="15%" stop-color="rgba(246,243,236,0.22)"/>
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.5"/>
+      <stop offset="85%" stop-color="rgba(246,243,236,0.22)"/>
+      <stop offset="100%" stop-color="rgba(246,243,236,0.12)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulseBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="65%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <line x1="20" y1="12" x2="1180" y2="12" stroke="url(#divLine)" stroke-width="1.2"/>
+  <rect x="0" y="10.5" width="240" height="3" rx="1.5" fill="url(#pulseBeam)">
+    <animate attributeName="x" values="-240;1220" dur="4.6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Center Diamond Node -->
+  <polygon points="600,6 606,12 600,18 594,12" fill="#09090b" stroke="#f97316" stroke-width="1.5"/>
+  <circle cx="600" cy="12" r="2" fill="#14b8a6"/>
+</svg>

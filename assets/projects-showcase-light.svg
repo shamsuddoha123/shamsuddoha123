@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" fill="none">
+  <defs>
+    <linearGradient id="pBg" x1="0" y1="0" x2="1200" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="beam1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9480f"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="beam3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <clipPath id="pClip">
+      <rect x="1" y="1" width="1198" height="290" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .card-float-1 { animation: cFloat 5.2s ease-in-out infinite 0s; }
+    .card-float-2 { animation: cFloat 5.2s ease-in-out infinite 1.4s; }
+    .card-float-3 { animation: cFloat 5.2s ease-in-out infinite 2.8s; }
+    @keyframes cFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .sig-pulse { stroke-dasharray: 6 6; animation: sigMove 2.2s linear infinite; }
+    @keyframes sigMove { to { stroke-dashoffset: -24; } }
+  </style>
+
+  <g clip-path="url(#pClip)">
+    <rect width="1200" height="292" fill="url(#pBg)"/>
+
+    <!-- Header -->
+    <circle cx="34" cy="32" r="4.5" fill="#0f766e"/>
+    <text x="48" y="36.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#3d4049">FLAGSHIP ARCHITECTURES  //  SHIPPED END-TO-END</text>
+    <text x="1166" y="36.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#6b6e78">DETAILS &amp; LIVE LINKS BELOW ↓</text>
+
+    <!-- CARD 1: ParkFinity (outer group positions, inner group animates!) -->
+    <g transform="translate(28, 58)">
+      <g class="card-float-1">
+      <rect width="368" height="212" rx="16" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
+      <rect x="0" y="0" width="368" height="4" rx="2" fill="url(#beam1)"/>
+
+      <!-- Mini Animated Radar Map Icon -->
+      <g transform="translate(316, 48)">
+        <circle cx="0" cy="0" r="24" fill="#d9480f" fill-opacity="0.1"/>
+        <circle cx="0" cy="0" r="12" stroke="#d9480f" stroke-width="1.2" fill="none">
+          <animate attributeName="r" values="8;24" dur="2.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
+        <path d="M0 -11 C-6 -11 -10 -6.5 -10 -1 C-10 6 0 13 0 13 C0 13 10 6 10 -1 C10 -6.5 6 -11 0 -11 Z" fill="#d9480f"/>
+        <circle cx="0" cy="-1.5" r="3.5" fill="#fffdf9"/>
+      </g>
+
+      <rect x="22" y="22" width="152" height="22" rx="11" fill="#efe9de"/>
+      <text x="34" y="36.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#d9480f">FLAGSHIP · FULL-STACK</text>
+
+      <text x="22" y="76" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#121316">ParkFinity</text>
+      <text x="22" y="99" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#3d4049">Two-Sided Smart Parking Marketplace</text>
+
+      <text x="22" y="126" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">Real-time Google Maps discovery, QR check-in/out,</text>
+      <text x="22" y="144" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">SSLCommerz / bKash / Nagad &amp; owner analytics.</text>
+
+      <!-- Stack Tags -->
+      <g transform="translate(22, 168)" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">
+        <rect width="68" height="24" rx="6" fill="#efe9de"/><text x="34" y="15.5" text-anchor="middle" fill="#3d4049">Flutter</text>
+        <rect x="76" width="68" height="24" rx="6" fill="#efe9de"/><text x="110" y="15.5" text-anchor="middle" fill="#3d4049">Node.js</text>
+        <rect x="152" width="84" height="24" rx="6" fill="#efe9de"/><text x="194" y="15.5" text-anchor="middle" fill="#3d4049">PostgreSQL</text>
+        <rect x="244" width="52" height="24" rx="6" fill="#efe9de"/><text x="270" y="15.5" text-anchor="middle" fill="#3d4049">AWS</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- CARD 2: WAVE (NASA) -->
+    <g transform="translate(416, 58)">
+      <g class="card-float-2">
+      <rect width="368" height="212" rx="16" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
+      <rect x="0" y="0" width="368" height="4" rx="2" fill="url(#beam2)"/>
+
+      <!-- Mini Animated Wireframe 3D Globe Icon -->
+      <g transform="translate(316, 48)">
+        <circle cx="0" cy="0" r="24" fill="#0f766e" fill-opacity="0.1"/>
+        <circle cx="0" cy="0" r="16" stroke="#0f766e" stroke-width="1.5" fill="none"/>
+        <ellipse cx="0" cy="0" rx="16" ry="6" stroke="#0f766e" stroke-width="1.1" fill="none"/>
+        <ellipse cx="0" cy="0" rx="7" ry="16" stroke="#0f766e" stroke-width="1.1" fill="none">
+          <animate attributeName="rx" values="3;14;3" dur="4.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="19" cy="-12" r="3" fill="#b45309">
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <rect x="22" y="22" width="136" height="22" rx="11" fill="#efe9de"/>
+      <text x="34" y="36.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#0f766e">NASA · 3D · AI/ML</text>
+
+      <text x="22" y="76" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#121316">WAVE Engine</text>
+      <text x="22" y="99" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#3d4049">World Analysis &amp; Visualization Engine</text>
+
+      <text x="22" y="126" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">AI-powered interactive 3D Earth built for NASA</text>
+      <text x="22" y="144" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">Space Apps democratizing Terra satellite data.</text>
+
+      <g transform="translate(22, 168)" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">
+        <rect width="74" height="24" rx="6" fill="#efe9de"/><text x="37" y="15.5" text-anchor="middle" fill="#3d4049">Three.js</text>
+        <rect x="82" width="60" height="24" rx="6" fill="#efe9de"/><text x="112" y="15.5" text-anchor="middle" fill="#3d4049">AI/ML</text>
+        <rect x="150" width="90" height="24" rx="6" fill="#efe9de"/><text x="195" y="15.5" text-anchor="middle" fill="#3d4049">NASA Terra</text>
+        <rect x="248" width="54" height="24" rx="6" fill="#efe9de"/><text x="275" y="15.5" text-anchor="middle" fill="#3d4049">3D Web</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- CARD 3: Shamsuddoha OS + Mobile Suite -->
+    <g transform="translate(804, 58)">
+      <g class="card-float-3">
+      <rect width="368" height="212" rx="16" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
+      <rect x="0" y="0" width="368" height="4" rx="2" fill="url(#beam3)"/>
+
+      <!-- Mini Animated Sync Nodes Icon -->
+      <g transform="translate(316, 48)">
+        <circle cx="0" cy="0" r="24" fill="#b45309" fill-opacity="0.11"/>
+        <path class="sig-pulse" d="M -12 8 L 0 -10 L 12 8 Z" stroke="#d9480f" stroke-width="1.6" fill="none"/>
+        <circle cx="0" cy="-10" r="3.5" fill="#d9480f"/>
+        <circle cx="-12" cy="8" r="3.5" fill="#0f766e"/>
+        <circle cx="12" cy="8" r="3.5" fill="#b45309"/>
+      </g>
+
+      <rect x="22" y="22" width="164" height="22" rx="11" fill="#efe9de"/>
+      <text x="34" y="36.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#b45309">OS PORTFOLIO · MOBILE</text>
+
+      <text x="22" y="76" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#121316">Shamsuddoha OS</text>
+      <text x="22" y="99" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#3d4049">3D Bilingual AI Portfolio &amp; Mobile Apps</text>
+
+      <text x="22" y="126" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">Bootable 3D Web OS with Gemini AI + Flutter</text>
+      <text x="22" y="144" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6b6e78">ecosystems (ExchangeBD, KhaiKhai, Sky Cast).</text>
+
+      <g transform="translate(22, 168)" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">
+        <rect width="74" height="24" rx="6" fill="#efe9de"/><text x="37" y="15.5" text-anchor="middle" fill="#3d4049">Next.js</text>
+        <rect x="82" width="68" height="24" rx="6" fill="#efe9de"/><text x="116" y="15.5" text-anchor="middle" fill="#3d4049">Gemini</text>
+        <rect x="158" width="76" height="24" rx="6" fill="#efe9de"/><text x="196" y="15.5" text-anchor="middle" fill="#3d4049">Riverpod</text>
+        <rect x="242" width="68" height="24" rx="6" fill="#efe9de"/><text x="276" y="15.5" text-anchor="middle" fill="#3d4049">Stripe</text>
+      </g>
+      </g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1198" height="290" rx="18" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
+</svg>
