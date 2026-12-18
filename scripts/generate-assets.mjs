@@ -265,7 +265,7 @@ function buildHeroSvg(t, metrics) {
     "Full Stack Developer · Next.js · NestJS · TS",
     "Flutter Mobile Architect · Cross-Platform",
     "Applied AI / ML & Computer Vision Builder",
-    "National Robotics Champion · ARC 2.0 & ISIF",
+    "Software Engineer · Clean & Scalable Systems",
   ];
 
   const statsPills = [
