@@ -5,6 +5,11 @@
       <stop offset="50%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f7f4ee"/>
     </linearGradient>
+    <linearGradient id="mSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9480f" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d9480f" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#f7f4ee" stop-opacity="1"/>
       <stop offset="100%" stop-color="#f7f4ee" stop-opacity="0"/>
@@ -19,12 +24,12 @@
   </defs>
 
   <style>
-    .track-fwd { animation: scrollFwd 30s linear infinite; }
+    .track-fwd { animation: scrollFwd 22s linear infinite; }
     @keyframes scrollFwd {
       from { transform: translateX(0px); }
       to   { transform: translateX(-1584px); }
     }
-    .track-rev { animation: scrollRev 34s linear infinite; }
+    .track-rev { animation: scrollRev 25s linear infinite; }
     @keyframes scrollRev {
       from { transform: translateX(-1748px); }
       to   { transform: translateX(0px); }
@@ -35,305 +40,454 @@
     <rect width="1200" height="214" fill="url(#mBg)"/>
 
     <!-- Header Label -->
-    <circle cx="34" cy="34" r="4.5" fill="#d9480f"/>
+    <circle cx="34" cy="34" r="4.5" fill="#d9480f">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
     <text x="48" y="38.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#3d4049">ENGINEERING ARSENAL  //  PRODUCTION STACK &amp; AI TOOLKIT</text>
     <text x="1166" y="38.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#0f766e">24 CORE TECHNOLOGIES</text>
     <line x1="28" y1="54" x2="1172" y2="54" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
+    <rect x="-180" y="53" width="200" height="2" fill="url(#mSweep)">
+      <animate attributeName="x" values="-200;1220" dur="3.6s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Track 1 (Leftward infinite glide) -->
+    <!-- Track 1 (Leftward fluid glide) -->
     <g class="track-fwd">
       
       <g transform="translate(0, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#3178C6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#3178C6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#3178C6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#3178C6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">TypeScript</text>
       </g>
       <g transform="translate(144, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#f97316"/>
-        <circle cx="20" cy="21" r="8.5" fill="#f97316" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#f97316" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#f97316"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Next.js 16</text>
       </g>
       <g transform="translate(288, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#06B6D4"/>
-        <circle cx="20" cy="21" r="8.5" fill="#06B6D4" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#06B6D4" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#06B6D4"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">React 19</text>
       </g>
       <g transform="translate(416, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#E0234E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#E0234E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#E0234E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#E0234E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">NestJS</text>
       </g>
       <g transform="translate(544, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#22C55E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#22C55E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#22C55E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#22C55E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Node.js</text>
       </g>
       <g transform="translate(672, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0EA5E9"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0EA5E9" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0EA5E9" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0EA5E9"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Flutter</text>
       </g>
       <g transform="translate(800, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#00B4AB"/>
-        <circle cx="20" cy="21" r="8.5" fill="#00B4AB" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#00B4AB" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#00B4AB"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Dart</text>
       </g>
       <g transform="translate(928, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EAB308"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EAB308" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EAB308" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EAB308"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Python</text>
       </g>
       <g transform="translate(1056, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#3B82F6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#3B82F6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#3B82F6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#3B82F6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">PostgreSQL</text>
       </g>
       <g transform="translate(1200, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F59E0B"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F59E0B"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Firebase</text>
       </g>
       <g transform="translate(1328, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#10B981"/>
-        <circle cx="20" cy="21" r="8.5" fill="#10B981" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#10B981" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#10B981"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Supabase</text>
       </g>
       <g transform="translate(1456, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0284C7"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0284C7" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0284C7" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0284C7"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Docker</text>
       </g>
       <g transform="translate(1584, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#3178C6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#3178C6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#3178C6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#3178C6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">TypeScript</text>
       </g>
       <g transform="translate(1728, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#f97316"/>
-        <circle cx="20" cy="21" r="8.5" fill="#f97316" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#f97316" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#f97316"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Next.js 16</text>
       </g>
       <g transform="translate(1872, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#06B6D4"/>
-        <circle cx="20" cy="21" r="8.5" fill="#06B6D4" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#06B6D4" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#06B6D4"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">React 19</text>
       </g>
       <g transform="translate(2000, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#E0234E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#E0234E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#E0234E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#E0234E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">NestJS</text>
       </g>
       <g transform="translate(2128, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#22C55E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#22C55E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#22C55E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#22C55E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Node.js</text>
       </g>
       <g transform="translate(2256, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0EA5E9"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0EA5E9" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0EA5E9" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0EA5E9"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Flutter</text>
       </g>
       <g transform="translate(2384, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#00B4AB"/>
-        <circle cx="20" cy="21" r="8.5" fill="#00B4AB" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#00B4AB" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#00B4AB"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Dart</text>
       </g>
       <g transform="translate(2512, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EAB308"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EAB308" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EAB308" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EAB308"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Python</text>
       </g>
       <g transform="translate(2640, 74)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#3B82F6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#3B82F6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#3B82F6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#3B82F6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">PostgreSQL</text>
       </g>
       <g transform="translate(2784, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F59E0B"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F59E0B"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Firebase</text>
       </g>
       <g transform="translate(2912, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#10B981"/>
-        <circle cx="20" cy="21" r="8.5" fill="#10B981" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#10B981" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#10B981"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Supabase</text>
       </g>
       <g transform="translate(3040, 74)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0284C7"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0284C7" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0284C7" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0284C7"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Docker</text>
       </g>
     </g>
 
-    <!-- Track 2 (Rightward infinite glide) -->
+    <!-- Track 2 (Rightward fluid glide) -->
     <g class="track-rev">
       
       <g transform="translate(0, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#FF6F00"/>
-        <circle cx="20" cy="21" r="8.5" fill="#FF6F00" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#FF6F00" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#FF6F00"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">TensorFlow</text>
       </g>
       <g transform="translate(144, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#14B8A6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#14B8A6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#14B8A6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#14B8A6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">OpenCV</text>
       </g>
       <g transform="translate(272, 134)">
         <rect width="138" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EF4444"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EF4444" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EF4444" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EF4444"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">YOLO / CBAM</text>
       </g>
       <g transform="translate(424, 134)">
         <rect width="147" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F97316"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F97316" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F97316" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F97316"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">scikit-learn</text>
       </g>
       <g transform="translate(585, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#8B5CF6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#8B5CF6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#8B5CF6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#8B5CF6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Three.js</text>
       </g>
       <g transform="translate(713, 134)">
         <rect width="147" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EA580C"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EA580C" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EA580C" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EA580C"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Java / Swing</text>
       </g>
       <g transform="translate(874, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#2563EB"/>
-        <circle cx="20" cy="21" r="8.5" fill="#2563EB" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#2563EB" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#2563EB"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">C / C++</text>
       </g>
       <g transform="translate(1002, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0F766E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0F766E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0F766E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0F766E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Prisma ORM</text>
       </g>
       <g transform="translate(1146, 134)">
         <rect width="122" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F59E0B"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F59E0B"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">AWS Cloud</text>
       </g>
       <g transform="translate(1282, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#635BFF"/>
-        <circle cx="20" cy="21" r="8.5" fill="#635BFF" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#635BFF" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#635BFF"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Stripe API</text>
       </g>
       <g transform="translate(1426, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#16A34A"/>
-        <circle cx="20" cy="21" r="8.5" fill="#16A34A" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#16A34A" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#16A34A"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">SSLCommerz</text>
       </g>
       <g transform="translate(1570, 134)">
         <rect width="164" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#2088FF"/>
-        <circle cx="20" cy="21" r="8.5" fill="#2088FF" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#2088FF" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#2088FF"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">GitHub Actions</text>
       </g>
       <g transform="translate(1748, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#FF6F00"/>
-        <circle cx="20" cy="21" r="8.5" fill="#FF6F00" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#FF6F00" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#FF6F00"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">TensorFlow</text>
       </g>
       <g transform="translate(1892, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#14B8A6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#14B8A6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#14B8A6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#14B8A6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">OpenCV</text>
       </g>
       <g transform="translate(2020, 134)">
         <rect width="138" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EF4444"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EF4444" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EF4444" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EF4444"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">YOLO / CBAM</text>
       </g>
       <g transform="translate(2172, 134)">
         <rect width="147" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F97316"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F97316" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F97316" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F97316"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">scikit-learn</text>
       </g>
       <g transform="translate(2333, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#8B5CF6"/>
-        <circle cx="20" cy="21" r="8.5" fill="#8B5CF6" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#8B5CF6" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#8B5CF6"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Three.js</text>
       </g>
       <g transform="translate(2461, 134)">
         <rect width="147" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#EA580C"/>
-        <circle cx="20" cy="21" r="8.5" fill="#EA580C" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#EA580C" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#EA580C"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Java / Swing</text>
       </g>
       <g transform="translate(2622, 134)">
         <rect width="114" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#2563EB"/>
-        <circle cx="20" cy="21" r="8.5" fill="#2563EB" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#2563EB" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#2563EB"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">C / C++</text>
       </g>
       <g transform="translate(2750, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#0F766E"/>
-        <circle cx="20" cy="21" r="8.5" fill="#0F766E" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#0F766E" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#0F766E"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Prisma ORM</text>
       </g>
       <g transform="translate(2894, 134)">
         <rect width="122" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#F59E0B"/>
-        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#F59E0B" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.20s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#F59E0B"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">AWS Cloud</text>
       </g>
       <g transform="translate(3030, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#635BFF"/>
-        <circle cx="20" cy="21" r="8.5" fill="#635BFF" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#635BFF" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="2.65s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.65s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#635BFF"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">Stripe API</text>
       </g>
       <g transform="translate(3174, 134)">
         <rect width="130" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#16A34A"/>
-        <circle cx="20" cy="21" r="8.5" fill="#16A34A" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#16A34A" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#16A34A"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">SSLCommerz</text>
       </g>
       <g transform="translate(3318, 134)">
         <rect width="164" height="42" rx="21" fill="#fffdf9" stroke="rgba(18,19,22,0.22)" stroke-width="1.1"/>
-        <circle cx="20" cy="21" r="5" fill="#2088FF"/>
-        <circle cx="20" cy="21" r="8.5" fill="#2088FF" opacity="0.2"/>
+        <circle cx="20" cy="21" r="8.5" fill="#2088FF" opacity="0.22">
+          <animate attributeName="r" values="6;10.5;6" dur="3.55s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.32;0.08;0.32" dur="3.55s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="20" cy="21" r="4.8" fill="#2088FF"/>
         <text x="36" y="25.5" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#121316">GitHub Actions</text>
       </g>
     </g>

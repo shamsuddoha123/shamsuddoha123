@@ -1,56 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="410" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="414" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f7f4ee"/>
-      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f7f4ee"/>
     </linearGradient>
 
-    <radialGradient id="aurora1" cx="18%" cy="18%" r="52%">
-      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.04"/>
+    <radialGradient id="aurora1" cx="20%" cy="20%" r="54%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="aurora2" cx="84%" cy="76%" r="50%">
-      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.16"/>
+    <radialGradient id="aurora2" cx="82%" cy="74%" r="52%">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.18"/>
       <stop offset="55%" stop-color="#0f766e" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
     </radialGradient>
 
     <linearGradient id="nameGrad" x1="0%" y1="0%" x2="200%" y2="0%">
       <stop offset="0%" stop-color="#121316"/>
-      <stop offset="32%" stop-color="#d9480f"/>
-      <stop offset="50%" stop-color="#0f766e"/>
-      <stop offset="68%" stop-color="#121316"/>
+      <stop offset="28%" stop-color="#d9480f"/>
+      <stop offset="48%" stop-color="#0f766e"/>
+      <stop offset="66%" stop-color="#121316"/>
+      <stop offset="86%" stop-color="#b45309"/>
       <stop offset="100%" stop-color="#d9480f"/>
-      <animate attributeName="x1" values="-100%;100%" dur="7s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="100%;300%" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-100%;100%" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;300%" dur="5.2s" repeatCount="indefinite"/>
     </linearGradient>
 
     <linearGradient id="accentLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#d9480f" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#d9480f" stop-opacity="0.9"/>
-      <stop offset="75%" stop-color="#0f766e" stop-opacity="0.9"/>
+      <stop offset="22%" stop-color="#d9480f" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#b45309" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#0f766e" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
     </linearGradient>
 
-    <radialGradient id="coreOrb" cx="38%" cy="34%" r="65%">
-      <stop offset="0%" stop-color="#ea580c"/>
-      <stop offset="48%" stop-color="#d9480f"/>
-      <stop offset="88%" stop-color="#0f766e"/>
+    <linearGradient id="topBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9480f" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#d9480f" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="coreOrb" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fff4e6"/>
+      <stop offset="25%" stop-color="#ea580c"/>
+      <stop offset="58%" stop-color="#d9480f"/>
+      <stop offset="90%" stop-color="#0f766e"/>
       <stop offset="100%" stop-color="#f7f4ee"/>
     </radialGradient>
 
     <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#d9480f" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#0f766e" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#b45309" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#d9480f" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#0f766e" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.95"/>
     </linearGradient>
 
     <linearGradient id="ringStroke2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#d9480f" stop-opacity="0.25"/>
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#d9480f" stop-opacity="0.35"/>
     </linearGradient>
 
     <pattern id="draftGrid" width="44" height="44" patternUnits="userSpaceOnUse">
@@ -58,10 +67,10 @@
     </pattern>
 
     <clipPath id="frameClip">
-      <rect x="1" y="1" width="1198" height="408" rx="22"/>
+      <rect x="1" y="1" width="1198" height="412" rx="22"/>
     </clipPath>
 
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <filter id="softGlow" x="-45%" y="-45%" width="190%" height="190%">
       <feGaussianBlur stdDeviation="8" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -71,24 +80,24 @@
   </defs>
 
   <style>
-    .scan-beam { animation: scanMove 9s ease-in-out infinite; }
+    .scan-beam { animation: scanMove 6.5s ease-in-out infinite; }
     @keyframes scanMove {
-      0%, 100% { transform: translateX(-280px); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.7; }
-      98% { transform: translateX(1260px); opacity: 0; }
+      0%   { transform: translateX(-280px); opacity: 0; }
+      12%  { opacity: 0.75; }
+      85%  { opacity: 0.75; }
+      100% { transform: translateX(1280px); opacity: 0; }
     }
 
-    .pulse-dot { animation: pulseFade 2.1s ease-in-out infinite; }
+    .pulse-dot { animation: pulseFade 1.5s ease-in-out infinite; }
     @keyframes pulseFade {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      50% { opacity: 0.2; }
     }
 
-    .role-0 { animation: roleCycle 16s ease-in-out infinite 0s; }
-    .role-1 { animation: roleCycle 16s ease-in-out infinite -12s; }
-    .role-2 { animation: roleCycle 16s ease-in-out infinite -8s; }
-    .role-3 { animation: roleCycle 16s ease-in-out infinite -4s; }
+    .role-0 { animation: roleCycle 14s ease-in-out infinite 0s; }
+    .role-1 { animation: roleCycle 14s ease-in-out infinite -10.5s; }
+    .role-2 { animation: roleCycle 14s ease-in-out infinite -7s; }
+    .role-3 { animation: roleCycle 14s ease-in-out infinite -3.5s; }
     @keyframes roleCycle {
       0%   { opacity: 1; transform: translateY(0px); }
       20%  { opacity: 1; transform: translateY(0px); }
@@ -97,236 +106,349 @@
       100% { opacity: 1; transform: translateY(0px); }
     }
 
-    .caret-blink { animation: blink 1s step-end infinite; }
+    .caret-blink { animation: blink 0.85s step-end infinite; }
     @keyframes blink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
 
     .wave-dash {
-      stroke-dasharray: 18 10;
-      animation: dashFlow 3.5s linear infinite;
+      stroke-dasharray: 22 10;
+      animation: dashFlow 2.2s linear infinite;
     }
     @keyframes dashFlow {
-      to { stroke-dashoffset: -112; }
+      to { stroke-dashoffset: -128; }
     }
 
-    .float-slow { animation: floatY 5.5s ease-in-out infinite; }
+    .float-core { animation: floatY 4.4s ease-in-out infinite; }
+    .bob-1 { animation: bobSm 3.6s ease-in-out infinite 0s; }
+    .bob-2 { animation: bobSm 4.0s ease-in-out infinite 0.9s; }
+    .bob-3 { animation: bobSm 3.8s ease-in-out infinite 1.8s; }
+    .bob-4 { animation: bobSm 4.2s ease-in-out infinite 2.6s; }
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50%      { transform: translateY(-8px); }
+    }
+    @keyframes bobSm {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
     }
   </style>
 
-  <!-- Outer Frame -->
   <g clip-path="url(#frameClip)">
-    <rect width="1200" height="410" fill="url(#bgGrad)"/>
-    <rect width="1200" height="410" fill="url(#draftGrid)"/>
+    <rect width="1200" height="414" fill="url(#bgGrad)"/>
+    <rect width="1200" height="414" fill="url(#draftGrid)"/>
 
     <!-- Drifting Feathered Aurora Orbs -->
-    <ellipse cx="220" cy="70" rx="460" ry="260" fill="url(#aurora1)">
-      <animate attributeName="cx" values="200;280;200" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="60;110;60" dur="11s" repeatCount="indefinite"/>
+    <ellipse cx="220" cy="70" rx="480" ry="265" fill="url(#aurora1)">
+      <animate attributeName="cx" values="180;310;180" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="55;125;55" dur="8s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="980" cy="320" rx="440" ry="250" fill="url(#aurora2)">
-      <animate attributeName="cx" values="990;910;990" dur="15s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="330;270;330" dur="12s" repeatCount="indefinite"/>
+    <ellipse cx="980" cy="320" rx="460" ry="255" fill="url(#aurora2)">
+      <animate attributeName="cx" values="1010;880;1010" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="335;255;335" dur="9s" repeatCount="indefinite"/>
     </ellipse>
 
-    <!-- Subtle Vertical Telemetry Scan Beam -->
-    <rect class="scan-beam" x="0" y="0" width="220" height="410" fill="url(#aurora2)" opacity="0.22"/>
+    <!-- Sweeping Vertical Holographic Scan Beam -->
+    <rect class="scan-beam" x="0" y="0" width="240" height="414" fill="url(#aurora2)" opacity="0.26"/>
 
-    <!-- Micro Starfield Particles -->
+    <!-- Twinkling Starfield -->
     
-    <circle cx="130" cy="88" r="1.8" fill="#ea580c" opacity="0.55">
-      <animate attributeName="opacity" values="0.55;0.12;0.55" dur="3.2s" repeatCount="indefinite"/>
+    <circle cx="92" cy="92" r="1.8" fill="#ea580c" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.8;2.6;1.8" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="320" cy="62" r="1.4" fill="#14b8a6" opacity="0.45">
-      <animate attributeName="opacity" values="0.45;0.12;0.45" dur="4.1s" repeatCount="indefinite"/>
+    <circle cx="260" cy="66" r="1.6" fill="#14b8a6" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.6;2.3;1.6" dur="3.1s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="540" cy="82" r="2" fill="#ea580c" opacity="0.5">
-      <animate attributeName="opacity" values="0.5;0.12;0.5" dur="2.9s" repeatCount="indefinite"/>
+    <circle cx="455" cy="76" r="2.1" fill="#b45309" opacity="0.65">
+      <animate attributeName="opacity" values="0.65;0.1;0.65" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2.1;3.0;2.1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="760" cy="72" r="1.5" fill="#14b8a6" opacity="0.4">
-      <animate attributeName="opacity" values="0.4;0.12;0.4" dur="3.8s" repeatCount="indefinite"/>
+    <circle cx="650" cy="68" r="1.5" fill="#ea580c" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.9s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.2;1.5" dur="2.9s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="1080" cy="96" r="2.1" fill="#ea580c" opacity="0.6">
-      <animate attributeName="opacity" values="0.6;0.12;0.6" dur="3.4s" repeatCount="indefinite"/>
+    <circle cx="790" cy="92" r="2" fill="#14b8a6" opacity="0.65">
+      <animate attributeName="opacity" values="0.65;0.1;0.65" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2;2.9;2" dur="2.6s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="1135" cy="290" r="1.6" fill="#14b8a6" opacity="0.45">
-      <animate attributeName="opacity" values="0.45;0.12;0.45" dur="4.3s" repeatCount="indefinite"/>
+    <circle cx="1092" cy="86" r="2.2" fill="#b45309" opacity="0.75">
+      <animate attributeName="opacity" values="0.75;0.1;0.75" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2.2;3.2;2.2" dur="2.1s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="830" cy="345" r="1.9" fill="#ea580c" opacity="0.5">
-      <animate attributeName="opacity" values="0.5;0.12;0.5" dur="3.1s" repeatCount="indefinite"/>
+    <circle cx="1146" cy="200" r="1.7" fill="#ea580c" opacity="0.55">
+      <animate attributeName="opacity" values="0.55;0.1;0.55" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.7;2.5;1.7" dur="3s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="220" cy="358" r="1.5" fill="#14b8a6" opacity="0.4">
-      <animate attributeName="opacity" values="0.4;0.12;0.4" dur="3.9s" repeatCount="indefinite"/>
+    <circle cx="1125" cy="315" r="2" fill="#14b8a6" opacity="0.65">
+      <animate attributeName="opacity" values="0.65;0.1;0.65" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2;2.9;2" dur="2.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="610" cy="340" r="1.7" fill="#ea580c" opacity="0.45">
-      <animate attributeName="opacity" values="0.45;0.12;0.45" dur="4.5s" repeatCount="indefinite"/>
+    <circle cx="820" cy="354" r="1.9" fill="#b45309" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.9;2.8;1.9" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="590" cy="360" r="1.6" fill="#ea580c" opacity="0.55">
+      <animate attributeName="opacity" values="0.55;0.1;0.55" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.6;2.3;1.6" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="195" cy="368" r="1.8" fill="#14b8a6" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.7s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.8;2.6;1.8" dur="2.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="740" cy="230" r="1.5" fill="#b45309" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.2;1.5" dur="3.4s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Top OS Status Chrome -->
-    <rect x="0" y="0" width="1200" height="44" fill="#efe9de" fill-opacity="0.78"/>
+    <!-- Rising Ambient Code Sparks -->
+    
+    <circle cx="140" cy="390" r="2" fill="#d9480f">
+      <animate attributeName="cy" values="390;64" dur="5.2s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="5.2s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="380" cy="395" r="1.7" fill="#0f766e">
+      <animate attributeName="cy" values="395;64" dur="6.1s" begin="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="6.1s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="670" cy="392" r="2.1" fill="#b45309">
+      <animate attributeName="cy" values="392;64" dur="5.5s" begin="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="5.5s" begin="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="870" cy="396" r="1.8" fill="#14b8a6">
+      <animate attributeName="cy" values="396;64" dur="4.9s" begin="0.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="4.9s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1060" cy="390" r="2.2" fill="#ea580c">
+      <animate attributeName="cy" values="390;64" dur="5.8s" begin="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="5.8s" begin="2.1s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Top Studio Status Bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="#efe9de" fill-opacity="0.82"/>
     <line x1="0" y1="44" x2="1200" y2="44" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
     <line x1="0" y1="1.5" x2="1200" y2="1.5" stroke="url(#accentLine)" stroke-width="2.5"/>
+    <!-- Animated laser runner along top border -->
+    <rect x="-180" y="0" width="180" height="3" fill="url(#topBeam)">
+      <animate attributeName="x" values="-180;1260" dur="4.4s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Window Dots & System Status -->
+    <!-- Status Indicators & Live Equalizer -->
     <circle cx="28" cy="22" r="5" fill="#d9480f"/>
     <circle cx="46" cy="22" r="5" fill="#b45309"/>
     <circle cx="64" cy="22" r="5" fill="#0f766e"/>
 
-    <circle class="pulse-dot" cx="96" cy="22" r="4" fill="#22c55e"/>
-    <text x="108" y="26" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#3d4049">SHAMSUDDOHA_OS // v2.6 ONLINE</text>
+    <circle class="pulse-dot" cx="96" cy="22" r="4.2" fill="#22c55e"/>
+    <text x="109" y="26" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#3d4049">SHAMSUDDOHA // DEV STUDIO LIVE</text>
 
     <text x="600" y="26" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.2" fill="#6b6e78">IIT · NSTU  |  B.SC. SOFTWARE ENGINEERING</text>
 
+    <!-- Live Animated Equalizer Bars in Top-Right HUD -->
+    <g transform="translate(888, 14)">
+      
+      <rect x="0" y="4" width="3" height="12" rx="1.5" fill="#d9480f">
+        <animate attributeName="height" values="4;16;6;13;4" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="12;0;10;3;12" dur="0.9s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="5" y="4" width="3" height="12" rx="1.5" fill="#ea580c">
+        <animate attributeName="height" values="4;16;6;13;4" dur="0.65s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="12;0;10;3;12" dur="0.65s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="10" y="4" width="3" height="12" rx="1.5" fill="#0f766e">
+        <animate attributeName="height" values="4;16;6;13;4" dur="1.1s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="12;0;10;3;12" dur="1.1s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="15" y="4" width="3" height="12" rx="1.5" fill="#14b8a6">
+        <animate attributeName="height" values="4;16;6;13;4" dur="0.75s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="12;0;10;3;12" dur="0.75s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="20" y="4" width="3" height="12" rx="1.5" fill="#b45309">
+        <animate attributeName="height" values="4;16;6;13;4" dur="0.95s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="12;0;10;3;12" dur="0.95s" repeatCount="indefinite"/>
+      </rect>
+    </g>
     <text x="1168" y="26" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.1" fill="#0f766e">NOAKHALI, BD · 22.87°N 91.10°E</text>
 
-    <!-- Corner Architectural Registration Marks -->
-    <path d="M22 68 L22 58 L32 58" stroke="#d9480f" stroke-width="1.5" stroke-opacity="0.7"/>
-    <path d="M1178 68 L1178 58 L1168 58" stroke="#0f766e" stroke-width="1.5" stroke-opacity="0.7"/>
-    <path d="M22 384 L22 394 L32 394" stroke="#0f766e" stroke-width="1.5" stroke-opacity="0.7"/>
-    <path d="M1178 384 L1178 394 L1168 394" stroke="#d9480f" stroke-width="1.5" stroke-opacity="0.7"/>
+    <!-- Corner Registration Brackets -->
+    <path d="M22 68 L22 58 L32 58" stroke="#d9480f" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M1178 68 L1178 58 L1168 58" stroke="#0f766e" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M22 388 L22 398 L32 398" stroke="#0f766e" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M1178 388 L1178 398 L1168 398" stroke="#d9480f" stroke-width="1.6" stroke-opacity="0.8"/>
 
     <!-- LEFT CONTENT STAGE -->
     <g transform="translate(56, 92)">
-      <!-- Eyebrow Pill -->
-      <rect x="0" y="0" width="336" height="28" rx="14" fill="#efe9de" stroke="rgba(18,19,22,0.22)" stroke-width="1"/>
+      <rect x="0" y="0" width="346" height="28" rx="14" fill="#efe9de" stroke="rgba(18,19,22,0.22)" stroke-width="1"/>
       <circle cx="16" cy="14" r="4" fill="#d9480f">
-        <animate attributeName="r" values="3.5;5;3.5" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="3.2;5.4;3.2" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.45;1" dur="1.8s" repeatCount="indefinite"/>
       </circle>
       <text x="29" y="18.2" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#3d4049">HELLO WORLD  ·  BUILDING DIGITAL SYSTEMS</text>
 
-      <!-- Display Name with Shimmering Gradient -->
+      <!-- Animated Gradient Display Name -->
       <text x="0" y="96" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="url(#nameGrad)">Md. Shamsuddoha</text>
 
-      <!-- Bilingual Subtitle + Handle -->
-      <text x="2" y="126" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" letter-spacing="0.8" fill="#6b6e78">@shamsuddoha123  ·  Architecting Full-Stack Web, Flutter &amp; Applied AI</text>
+      <!-- Subtitle -->
+      <text x="2" y="126" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" letter-spacing="0.7" fill="#6b6e78">@shamsuddoha123  ·  Architecting Full-Stack Web, Flutter &amp; Applied AI</text>
 
       <!-- Animated Self-Hosted Role Cyclist Bar -->
       <rect x="0" y="146" width="668" height="46" rx="12" fill="#fbf9f4" stroke="rgba(18,19,22,0.22)" stroke-width="1"/>
-      <rect x="0" y="146" width="4" height="46" rx="2" fill="#d9480f"/>
+      <rect x="0" y="146" width="4" height="46" rx="2" fill="#d9480f">
+        <animate attributeName="fill" values="#d9480f;#0f766e;#b45309;#d9480f" dur="7s" repeatCount="indefinite"/>
+      </rect>
       <text x="18" y="174" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0f766e">&gt;_</text>
 
       <g font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="600" fill="#121316">
         <text class="role-0" x="48" y="174.5">Full Stack Developer  ·  Next.js · NestJS · TypeScript</text>
         <text class="role-1" x="48" y="174.5">Flutter Mobile Architect  ·  Cross-Platform &amp; Firebase</text>
-        <text class="role-2" x="48" y="174.5">Applied AI / ML &amp; Computer Vision Explorer</text>
+        <text class="role-2" x="48" y="174.5">Applied AI / ML &amp; Computer Vision Builder</text>
         <text class="role-3" x="48" y="174.5">National Robotics Champion  ·  ARC 2.0 &amp; ISIF Medalist</text>
       </g>
       <rect class="caret-blink" x="644" y="160" width="9" height="18" rx="2" fill="#d9480f"/>
 
-      <!-- 4 Live Telemetry Stat Cards -->
+      <!-- 4 Live Telemetry Stat Cards with Animated Top Shimmer Bars -->
       <g transform="translate(0, 212)">
         
         <g transform="translate(0, 0)">
           <rect width="158" height="62" rx="12" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-          <rect x="12" y="0" width="42" height="2.5" rx="1.25" fill="#d9480f"/>
+          <rect x="12" y="0" width="44" height="2.8" rx="1.4" fill="#d9480f">
+            <animate attributeName="x" values="12;102;12" dur="3.8s" repeatCount="indefinite"/>
+          </rect>
           <text x="16" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#121316">52+</text>
           <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">PUBLIC REPOS</text>
         </g>
         <g transform="translate(170, 0)">
           <rect width="158" height="62" rx="12" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-          <rect x="12" y="0" width="42" height="2.5" rx="1.25" fill="#0f766e"/>
+          <rect x="12" y="0" width="44" height="2.8" rx="1.4" fill="#0f766e">
+            <animate attributeName="x" values="12;102;12" dur="4.4s" repeatCount="indefinite"/>
+          </rect>
           <text x="16" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#121316">9+</text>
           <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">SHIPPED APPS</text>
         </g>
         <g transform="translate(340, 0)">
           <rect width="158" height="62" rx="12" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-          <rect x="12" y="0" width="42" height="2.5" rx="1.25" fill="#b45309"/>
+          <rect x="12" y="0" width="44" height="2.8" rx="1.4" fill="#b45309">
+            <animate attributeName="x" values="12;102;12" dur="5.0s" repeatCount="indefinite"/>
+          </rect>
           <text x="16" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#121316">6</text>
           <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">AWARDS WON</text>
         </g>
         <g transform="translate(510, 0)">
           <rect width="158" height="62" rx="12" fill="#fffdf9" stroke="rgba(18,19,22,0.12)" stroke-width="1"/>
-          <rect x="12" y="0" width="42" height="2.5" rx="1.25" fill="#ea580c"/>
-          <text x="16" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#121316">3.84</text>
-          <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">CGPA · IIT NSTU</text>
+          <rect x="12" y="0" width="44" height="2.8" rx="1.4" fill="#ea580c">
+            <animate attributeName="x" values="12;102;12" dur="5.6s" repeatCount="indefinite"/>
+          </rect>
+          <text x="16" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#121316">15+</text>
+          <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6b6e78">CORE TECH</text>
         </g>
       </g>
     </g>
 
-    <!-- RIGHT SIDE KINETIC 3D ORBITAL CORE (Inspired by Shamsuddoha OS + NASA WAVE) -->
-    <g transform="translate(970, 218)">
-      <!-- Pulsing Radar Rings -->
-      <circle cx="0" cy="0" r="68" stroke="#d9480f" stroke-width="1" fill="none" opacity="0.4">
-        <animate attributeName="r" values="62;148" dur="4.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.5;0" dur="4.2s" repeatCount="indefinite"/>
+    <!-- RIGHT SIDE HYPER-ANIMATED 3D ORBITAL CORE -->
+    <g transform="translate(970, 220)">
+      <!-- Triple Expanding Radar Pulse Ripples -->
+      <circle cx="0" cy="0" r="64" stroke="#d9480f" stroke-width="1.2" fill="none">
+        <animate attributeName="r" values="58;154" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;0" dur="3.6s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="0" cy="0" r="68" stroke="#0f766e" stroke-width="1" fill="none" opacity="0.4">
-        <animate attributeName="r" values="62;148" dur="4.2s" begin="2.1s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.5;0" dur="4.2s" begin="2.1s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="64" stroke="#0f766e" stroke-width="1.2" fill="none">
+        <animate attributeName="r" values="58;154" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;0" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="64" stroke="#b45309" stroke-width="1.1" fill="none">
+        <animate attributeName="r" values="58;154" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
       </circle>
 
-      <!-- Outer Precision Calibration Dial -->
-      <circle cx="0" cy="0" r="142" stroke="rgba(18,19,22,0.12)" stroke-width="1" stroke-dasharray="4 7" fill="none">
-        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="48s" repeatCount="indefinite"/>
+      <!-- Dual Counter-Rotating Calibration Rings -->
+      <circle cx="0" cy="0" r="144" stroke="rgba(18,19,22,0.22)" stroke-width="1.1" stroke-dasharray="5 7" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="32s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="128" stroke="#0f766e" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="16 12" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="22s" repeatCount="indefinite"/>
       </circle>
 
-      <!-- Tilted Gyroscopic Orbit Ring 1 -->
+      <!-- Gyroscopic Orbit Ring 1 (fast dual satellites) -->
       <g transform="rotate(-24)">
-        <ellipse cx="0" cy="0" rx="134" ry="52" stroke="url(#ringStroke)" stroke-width="1.8" fill="none"/>
-        <circle r="6" fill="#d9480f" filter="url(#softGlow)">
-          <animateMotion dur="7s" repeatCount="indefinite" path="M -134 0 A 134 52 0 1 0 134 0 A 134 52 0 1 0 -134 0"/>
+        <ellipse cx="0" cy="0" rx="136" ry="52" stroke="url(#ringStroke)" stroke-width="2" fill="none"/>
+        <circle r="6.5" fill="#d9480f" filter="url(#softGlow)">
+          <animateMotion dur="5.4s" repeatCount="indefinite" path="M -136 0 A 136 52 0 1 0 136 0 A 136 52 0 1 0 -136 0"/>
+        </circle>
+        <circle r="3.5" fill="#ea580c" opacity="0.65">
+          <animateMotion dur="5.4s" begin="-0.16s" repeatCount="indefinite" path="M -136 0 A 136 52 0 1 0 136 0 A 136 52 0 1 0 -136 0"/>
         </circle>
       </g>
 
-      <!-- Tilted Gyroscopic Orbit Ring 2 -->
+      <!-- Gyroscopic Orbit Ring 2 -->
       <g transform="rotate(34)">
-        <ellipse cx="0" cy="0" rx="126" ry="48" stroke="url(#ringStroke2)" stroke-width="1.6" stroke-dasharray="10 6" fill="none"/>
-        <circle r="5.5" fill="#0f766e" filter="url(#softGlow)">
-          <animateMotion dur="9s" repeatCount="indefinite" path="M 126 0 A 126 48 0 1 1 -126 0 A 126 48 0 1 1 126 0"/>
+        <ellipse cx="0" cy="0" rx="126" ry="48" stroke="url(#ringStroke2)" stroke-width="1.8" stroke-dasharray="12 6" fill="none"/>
+        <circle r="6" fill="#14b8a6" filter="url(#softGlow)">
+          <animateMotion dur="6.8s" repeatCount="indefinite" path="M 126 0 A 126 48 0 1 1 -126 0 A 126 48 0 1 1 126 0"/>
+        </circle>
+        <circle r="3.2" fill="#0f766e" opacity="0.6">
+          <animateMotion dur="6.8s" begin="-0.18s" repeatCount="indefinite" path="M 126 0 A 126 48 0 1 1 -126 0 A 126 48 0 1 1 126 0"/>
         </circle>
       </g>
 
-      <!-- Equatorial Ring 3 -->
+      <!-- Gyroscopic Orbit Ring 3 -->
       <g transform="rotate(86)">
-        <ellipse cx="0" cy="0" rx="112" ry="42" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.2" fill="none"/>
-        <circle r="4.5" fill="#b45309">
-          <animateMotion dur="11s" repeatCount="indefinite" path="M -112 0 A 112 42 0 1 0 112 0 A 112 42 0 1 0 -112 0"/>
+        <ellipse cx="0" cy="0" rx="112" ry="42" stroke="#b45309" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
+        <circle r="5" fill="#b45309" filter="url(#softGlow)">
+          <animateMotion dur="8.2s" repeatCount="indefinite" path="M -112 0 A 112 42 0 1 0 112 0 A 112 42 0 1 0 -112 0"/>
         </circle>
       </g>
 
-      <!-- Breathing Core Sphere + Wireframe Meridians -->
-      <g class="float-slow">
-        <circle cx="0" cy="0" r="62" fill="#d9480f" opacity="0.12" filter="url(#softGlow)">
-          <animate attributeName="r" values="58;68;58" dur="4s" repeatCount="indefinite"/>
+      <!-- Breathing Core Sphere + Spinning Wireframe Meridians -->
+      <g class="float-core">
+        <circle cx="0" cy="0" r="64" fill="#d9480f" opacity="0.14" filter="url(#softGlow)">
+          <animate attributeName="r" values="56;72;56" dur="3.2s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="0" cy="0" r="52" fill="url(#coreOrb)" stroke="rgba(18,19,22,0.22)" stroke-width="1.2"/>
-        <!-- Wireframe Latitude / Longitude Arcs -->
-        <ellipse cx="0" cy="0" rx="52" ry="18" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" fill="none"/>
-        <ellipse cx="0" cy="0" rx="22" ry="52" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1" fill="none">
-          <animate attributeName="rx" values="12;42;12" dur="6s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="52" fill="url(#coreOrb)" stroke="rgba(18,19,22,0.22)" stroke-width="1.3"/>
+        <ellipse cx="0" cy="0" rx="52" ry="18" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.1" fill="none"/>
+        <ellipse cx="0" cy="0" rx="22" ry="52" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.1" fill="none">
+          <animate attributeName="rx" values="8;46;8" dur="4.2s" repeatCount="indefinite"/>
         </ellipse>
-        <line x1="-52" y1="0" x2="52" y2="0" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
-        <!-- Centered Monogram inside Core -->
+        <ellipse cx="0" cy="0" rx="44" ry="52" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" fill="none">
+          <animate attributeName="rx" values="46;8;46" dur="4.2s" repeatCount="indefinite"/>
+        </ellipse>
+        <line x1="-52" y1="0" x2="52" y2="0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>
         <text x="0" y="9" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.5" fill="#ffffff">MS</text>
       </g>
 
-      <!-- Floating Domain Micro-Tags around Orbit -->
-      <g transform="translate(-148, -104)">
-        <rect width="78" height="24" rx="12" fill="#fffdf9" stroke="#d9480f" stroke-opacity="0.6" stroke-width="1"/>
-        <text x="39" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">FLUTTER</text>
+      <!-- Floating Bobbing Domain Micro-Tags (nested g so zero transform override!) -->
+      <g transform="translate(-148, -106)">
+        <g class="bob-1">
+          <rect width="78" height="24" rx="12" fill="#fffdf9" stroke="#d9480f" stroke-opacity="0.75" stroke-width="1.1"/>
+          <text x="39" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">FLUTTER</text>
+        </g>
       </g>
-      <g transform="translate(88, -112)">
-        <rect width="80" height="24" rx="12" fill="#fffdf9" stroke="#0f766e" stroke-opacity="0.6" stroke-width="1"/>
-        <text x="40" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">NEXT.JS</text>
+      <g transform="translate(88, -114)">
+        <g class="bob-2">
+          <rect width="80" height="24" rx="12" fill="#fffdf9" stroke="#0f766e" stroke-opacity="0.75" stroke-width="1.1"/>
+          <text x="40" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">NEXT.JS</text>
+        </g>
       </g>
       <g transform="translate(-156, 86)">
-        <rect width="76" height="24" rx="12" fill="#fffdf9" stroke="#b45309" stroke-opacity="0.65" stroke-width="1"/>
-        <text x="38" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">AI / ML</text>
+        <g class="bob-3">
+          <rect width="76" height="24" rx="12" fill="#fffdf9" stroke="#b45309" stroke-opacity="0.8" stroke-width="1.1"/>
+          <text x="38" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">AI / ML</text>
+        </g>
       </g>
       <g transform="translate(90, 92)">
-        <rect width="84" height="24" rx="12" fill="#fffdf9" stroke="#d9480f" stroke-opacity="0.6" stroke-width="1"/>
-        <text x="42" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">NEST.JS</text>
+        <g class="bob-4">
+          <rect width="84" height="24" rx="12" fill="#fffdf9" stroke="#d9480f" stroke-opacity="0.75" stroke-width="1.1"/>
+          <text x="42" y="15.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#121316">NEST.JS</text>
+        </g>
       </g>
     </g>
 
-    <!-- Bottom Live Telemetry Signal Line -->
-    <path class="wave-dash" d="M 56 392 L 420 392 L 442 384 L 460 398 L 478 392 L 730 392 L 750 385 L 766 398 L 784 392 L 1144 392" stroke="url(#accentLine)" stroke-width="1.6" fill="none" opacity="0.75"/>
+    <!-- Bottom Live Telemetry Signal Line with Traveling Spark Dot -->
+    <path class="wave-dash" d="M 56 395 L 420 395 L 442 385 L 460 402 L 478 395 L 730 395 L 750 386 L 766 402 L 784 395 L 1144 395" stroke="url(#accentLine)" stroke-width="1.8" fill="none" opacity="0.85"/>
+    <circle r="3.5" fill="#14b8a6" filter="url(#softGlow)">
+      <animateMotion dur="4.2s" repeatCount="indefinite" path="M 56 395 L 420 395 L 442 385 L 460 402 L 478 395 L 730 395 L 750 386 L 766 402 L 784 395 L 1144 395"/>
+    </circle>
   </g>
 
-  <!-- Crisp Outer Border -->
-  <rect x="1" y="1" width="1198" height="408" rx="22" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
+  <rect x="1" y="1" width="1198" height="412" rx="22" stroke="rgba(18,19,22,0.22)" stroke-width="1.2" fill="none"/>
 </svg>

@@ -1,4 +1,4 @@
-name: Update Shamsuddoha OS Profile Telemetry & Snake
+name: Update GitHub Profile Telemetry & Snake
 
 on:
   schedule:
