@@ -5,9 +5,9 @@
 <!-- ===================================================================== -->
 <a href="https://shamsuddoha-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="Md. Shamsuddoha — Full Stack, Flutter & AI/ML Developer" src="./assets/hero-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=5">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=5">
+    <img alt="Md. Shamsuddoha — Full Stack, Flutter & AI/ML Developer" src="./assets/hero-dark.svg?v=5" width="100%">
   </picture>
 </a>
 
