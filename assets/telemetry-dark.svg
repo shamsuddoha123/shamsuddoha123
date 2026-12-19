@@ -42,7 +42,7 @@
 
     <circle class="live-dot" cx="30" cy="34" r="5" fill="#16a34a"/>
     <text x="45" y="39" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800" letter-spacing="1.4" fill="#f8f5ef">GITHUB TELEMETRY &amp; CODE DNA // LIVE ENGINE</text>
-    <text x="974" y="39" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#f97316">LIVE · SYNCED</text>
+    <text x="974" y="39" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#f97316">SYNCED DEC 19, 2026</text>
     <line x1="24" y1="54" x2="976" y2="54" stroke="rgba(248,245,239,0.14)" stroke-width="1.2"/>
 
     <!-- LEFT: 6 Large KPI Cards -->
@@ -115,7 +115,7 @@
       <!-- Composite Bar -->
       <g transform="translate(0, 28)" clip-path="url(#dnaBarClip)">
         <rect width="426" height="14" fill="#242433"/>
-        <rect x="0" y="0" width="141" height="14" fill="#0284C7"/><rect x="141" y="0" width="89" height="14" fill="#EA580C"/><rect x="230" y="0" width="88" height="14" fill="#0D9488"/><rect x="318" y="0" width="62" height="14" fill="#D97706"/><rect x="380" y="0" width="46" height="14" fill="#7C3AED"/>
+        <rect x="0" y="0" width="141" height="14" fill="#0284C7"/><rect x="141" y="0" width="89" height="14" fill="#EA580C"/><rect x="230" y="0" width="87" height="14" fill="#0D9488"/><rect x="317" y="0" width="62" height="14" fill="#D97706"/><rect x="379" y="0" width="47" height="14" fill="#7C3AED"/>
         <rect x="-120" y="0" width="110" height="14" fill="url(#barGlint)">
           <animate attributeName="x" values="-120;546" dur="2.8s" repeatCount="indefinite"/>
         </rect>
@@ -152,7 +152,7 @@
               <animate attributeName="x" values="110;390" dur="2.58s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#d4cfc4">20.8%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#d4cfc4">20.9%</text>
         </g>
         <g transform="translate(0, 60)">
           <circle cx="6" cy="8" r="5" fill="#0D9488">
@@ -160,14 +160,14 @@
           </circle>
           <text x="20" y="13" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#f8f5ef">Python &amp; ML</text>
           <rect x="176" y="3" width="192" height="10" rx="5" fill="#242433"/>
-          <clipPath id="lClip2"><rect x="176" y="3" width="111" height="10" rx="5"/></clipPath>
+          <clipPath id="lClip2"><rect x="176" y="3" width="110" height="10" rx="5"/></clipPath>
           <g clip-path="url(#lClip2)">
-            <rect x="176" y="3" width="111" height="10" rx="5" fill="#0D9488"/>
+            <rect x="176" y="3" width="110" height="10" rx="5" fill="#0D9488"/>
             <rect x="120" y="3" width="60" height="10" fill="url(#barGlint)">
               <animate attributeName="x" values="110;390" dur="2.86s" repeatCount="indefinite"/>
             </rect>
           </g>
-          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#d4cfc4">20.6%</text>
+          <text x="426" y="13" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="800" fill="#d4cfc4">20.5%</text>
         </g>
         <g transform="translate(0, 90)">
           <circle cx="6" cy="8" r="5" fill="#D97706">
